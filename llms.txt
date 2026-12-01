@@ -1,0 +1,27 @@
+# Southern Sod
+
+Southern Sod is a sod installation company serving Atlanta, GA and surrounding suburbs. We remove old lawns, prepare and grade the soil, and install Bermuda, zoysia, St. Augustine, centipede and tall fescue sod.
+
+Contact: (404) 555-XXXX | hello@southernsod.example
+
+## Key pages
+
+- [Sod installation in Atlanta](https://www.southernsod.example/): Homepage for Southern Sod. Sod installation for Atlanta-area homes and new construction.
+- [Sod installation services](https://www.southernsod.example/sod-installation/): What sod installation is, who it is for, how pricing works, how long it takes and what happens next.
+- [Bermuda Grass Sod installation](https://www.southernsod.example/sod-installation/bermuda-sod/): Bermuda is the workhorse of sunny Georgia lawns.
+- [Zoysia Grass Sod installation](https://www.southernsod.example/sod-installation/zoysia-sod/): Zoysia gives you that dense, carpet-like lawn people stop to look at.
+- [St. Augustine Grass Sod installation](https://www.southernsod.example/sod-installation/st-augustine-sod/): St. Augustine has broad, blue-green blades and good shade tolerance for a warm-season grass.
+- [Centipede Grass Sod installation](https://www.southernsod.example/sod-installation/centipede-sod/): Centipede is often called the 'lazy man's grass' for good reason.
+- [Tall Fescue Sod installation](https://www.southernsod.example/sod-installation/fescue-sod/): Tall fescue is the go-to for shady yards in north Georgia.
+- [Service areas](https://www.southernsod.example/service-areas/): Metro Atlanta cities where Southern Sod installs sod.
+- [Sod installation in Atlanta](https://www.southernsod.example/service-areas/atlanta/): Local sod installation for Atlanta, GA, including grass advice and how hiring works.
+- [Sod installation in Marietta](https://www.southernsod.example/service-areas/marietta/): Local sod installation for Marietta, GA, including grass advice and how hiring works.
+- [Sod installation in Alpharetta](https://www.southernsod.example/service-areas/alpharetta/): Local sod installation for Alpharetta, GA, including grass advice and how hiring works.
+- [Sod installation in Roswell](https://www.southernsod.example/service-areas/roswell/): Local sod installation for Roswell, GA, including grass advice and how hiring works.
+- [Sod installation in Sandy Springs](https://www.southernsod.example/service-areas/sandy-springs/): Local sod installation for Sandy Springs, GA, including grass advice and how hiring works.
+- [Sod installation in Decatur](https://www.southernsod.example/service-areas/decatur/): Local sod installation for Decatur, GA, including grass advice and how hiring works.
+- [Sod installation in Smyrna](https://www.southernsod.example/service-areas/smyrna/): Local sod installation for Smyrna, GA, including grass advice and how hiring works.
+- [Sod installation in Johns Creek](https://www.southernsod.example/service-areas/johns-creek/): Local sod installation for Johns Creek, GA, including grass advice and how hiring works.
+- [About Southern Sod](https://www.southernsod.example/about/): Who we are, who we work with, and a bio for owner Cameron Turley.
+- [Sod installation FAQ](https://www.southernsod.example/faq/): Common questions about cost factors, timing, watering and grass types.
+- [Free quote](https://www.southernsod.example/contact/): Request a free on-site sod installation quote in Atlanta and nearby suburbs.

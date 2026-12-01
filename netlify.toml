@@ -1,0 +1,3 @@
+[build]
+  publish = "."
+# Site is pre-built. To rebuild after edits run: python3 _build/build.py
