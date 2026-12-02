@@ -2,7 +2,7 @@
 """Static site generator for Southern Sod. Run: python3 _build/build.py
 Edit the CONFIG block (real phone/email/domain) then rebuild."""
 import json, os, html, datetime, re
-from content import GRASSES, CITIES, GENERAL_FAQS
+from content import GRASSES, CITIES, GENERAL_FAQS, BED_SERVICES, ALSO_OFFERED_INTRO
 
 # ===================== CONFIG: REPLACE PLACEHOLDERS =====================
 SITE = "https://www.southernsod.example"      # PLACEHOLDER: your real domain
@@ -39,12 +39,16 @@ def business_schema():
     return {
       "@context":"https://schema.org","@type":["LandscapingBusiness","LocalBusiness"],"@id":url("/#business"),
       "name":"Southern Sod","url":url("/"),"logo":url("/assets/img/logo.svg"),"image":url("/assets/img/og-southern-sod.jpg"),
-      "description":"Sod installation company serving Atlanta, GA and surrounding suburbs: old lawn removal, grading, soil prep and new sod installation.",
+      "description":"Sod installation company serving Atlanta, GA and surrounding suburbs: old lawn removal, grading, soil prep and new sod installation. Also installs mulch and pine straw, usually alongside a new lawn.",
       "telephone":PHONE_TEL,"email":EMAIL,"founder":{"@id":url("/about/#cameron-turley")},
       "address":{"@type":"PostalAddress","addressLocality":"Atlanta","addressRegion":"GA","addressCountry":"US"},
       "areaServed":[{"@type":"City","name":c["name"]+", GA"} for c in CITIES],
       "openingHours":HOURS_SCHEMA,
-      "makesOffer":[{"@type":"Offer","itemOffered":{"@type":"Service","name":g["full"]+" Installation"}} for g in GRASSES],
+      "makesOffer":[{"@type":"Offer","itemOffered":{"@type":"Service","name":g["full"]+" Installation"}} for g in GRASSES] + [
+        {"@type":"Offer","itemOffered":{"@type":"Service","name":s["nav"],"url":url(s["path"])}} for s in BED_SERVICES],
+      "hasOfferCatalog":{"@type":"OfferCatalog","name":"Services","itemListElement":[
+        {"@type":"Offer","itemOffered":{"@type":"Service","name":"Sod Installation","url":url("/sod-installation/")}}] + [
+        {"@type":"Offer","itemOffered":{"@type":"Service","name":s["nav"],"url":url(s["path"])}} for s in BED_SERVICES]},
     }
 
 def faq_schema(faqs):
@@ -55,8 +59,8 @@ def crumb_schema(crumbs):
     return {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[
         {"@type":"ListItem","position":i+1,"name":n,"item":url(p)} for i,(n,p) in enumerate(crumbs)]}
 
-def service_schema(name, desc, area, path=None):
-    d = {"@context":"https://schema.org","@type":"Service","serviceType":"Sod installation","name":name,"description":desc,
+def service_schema(name, desc, area, path=None, service_type="Sod installation"):
+    d = {"@context":"https://schema.org","@type":"Service","serviceType":service_type,"name":name,"description":desc,
          "provider":{"@id":url("/#business")},"areaServed":area}
     if path: d["url"] = url(path)
     return d
@@ -69,7 +73,19 @@ def person_schema():
       "description":"Owner of Southern Sod, a sod installation company serving Atlanta, GA and surrounding suburbs.",
     }
 
-NAV = [("Home","/"),("Sod Installation","/sod-installation/"),("Grass Types","/sod-installation/#grass-types"),("Service Areas","/service-areas/"),("About","/about/"),("FAQ","/faq/"),("Contact","/contact/")]
+NAV = [
+    ("Home","/",None),
+    ("Services","/sod-installation/",[
+        ("Sod Installation","/sod-installation/"),
+        ("Mulch Installation","/mulch-installation/"),
+        ("Pine Straw Installation","/pine-straw-installation/"),
+    ]),
+    ("Grass Types","/sod-installation/#grass-types",None),
+    ("Service Areas","/service-areas/",None),
+    ("About","/about/",None),
+    ("FAQ","/faq/",None),
+    ("Contact","/contact/",None),
+]
 
 def head(title, desc, path, schemas, og_img="og-southern-sod.jpg", noindex=False, preload=None):
     ld = "\n".join(f'<script type="application/ld+json">{json.dumps(s, ensure_ascii=False)}</script>' for s in schemas)
@@ -114,7 +130,24 @@ def head(title, desc, path, schemas, og_img="og-southern-sod.jpg", noindex=False
 '''
 
 def header(active):
-    items = "".join(f'<li><a href="{p}"' + (' aria-current="page"' if p==active else '') + f'>{n}</a></li>' for n,p in NAV)
+    parts = []
+    for n, p, children in NAV:
+        if children:
+            child_current = False
+            child_lis = []
+            for cn, cp in children:
+                current = cp == active
+                child_current = child_current or current
+                aria = ' aria-current="page"' if current else ''
+                child_lis.append(f'<li><a href="{cp}"{aria}>{cn}</a></li>')
+            parent = ' aria-haspopup="true" aria-expanded="false" aria-controls="nav-services"'
+            if child_current:
+                parent += ' aria-current="true"'
+            parts.append(f'<li class="has-sub"><a href="{p}"{parent}>{n}</a><ul class="subnav" id="nav-services">{"".join(child_lis)}</ul></li>')
+        else:
+            aria = ' aria-current="page"' if p == active else ''
+            parts.append(f'<li><a href="{p}"{aria}>{n}</a></li>')
+    items = "".join(parts)
     return f'''<header class="site-header">
   <div class="header-inner">
     <a class="logo" href="/">{LOGO_SVG}<span class="logo-text"><span class="logo-name">Southern Sod</span><span class="logo-tag">Atlanta Sod Installation</span></span></a>
@@ -141,7 +174,7 @@ def footer():
       <p style="margin-top:14px">New lawns installed right, from soil prep to the first watering. Serving Atlanta and the surrounding suburbs.</p>
       <address class="nap"><strong>Southern Sod</strong><br>Atlanta, GA<br><a href="tel:{PHONE_TEL}">{PHONE}</a><br><a href="mailto:{EMAIL}">{EMAIL}</a><br>{HOURS}</address>
     </div>
-    <div><h2>Sod Types</h2><ul><li><a href="/sod-installation/">Sod Installation</a></li>{grasses}</ul></div>
+    <div><h2>Services</h2><ul><li><a href="/sod-installation/">Sod Installation</a></li>{grasses}<li><a href="/mulch-installation/">Mulch Installation</a></li><li><a href="/pine-straw-installation/">Pine Straw Installation</a></li></ul></div>
     <div><h2>Service Areas</h2><ul>{cities}</ul></div>
     <div><h2>Company</h2><ul><li><a href="/about/">About Southern Sod</a></li><li><a href="/faq/">Sod FAQ</a></li><li><a href="/contact/">Free Quote</a></li><li><a href="/sitemap.xml">Sitemap</a></li></ul></div>
   </div>
@@ -185,12 +218,12 @@ def quote_form(heading_level=2, title="Request a Free Quote"):
 <div><label for="f-email">Email</label><input id="f-email" name="email" type="email" autocomplete="email"></div>
 <div><label for="f-city">City</label><select id="f-city" name="city">{city_opts}</select></div>
 <div class="full"><label for="f-address">Street address of the property</label><input id="f-address" name="address" autocomplete="street-address"></div>
-<div><label for="f-project">What do you need?</label><select id="f-project" name="project"><option>Replace my existing lawn</option><option>New construction / bare dirt</option><option>Re-sod part of my yard</option><option>Not sure yet</option></select></div>
+<div><label for="f-project">What do you need?</label><select id="f-project" name="project"><option>Replace my existing lawn</option><option>New construction / bare dirt</option><option>Re-sod part of my yard</option><option>Mulch installation</option><option>Pine straw installation</option><option>Sod plus mulch or pine straw</option><option>Not sure yet</option></select></div>
 <div><label for="f-sun">How much sun does the area get?</label><select id="f-sun" name="sun"><option>Full sun most of the day</option><option>Mix of sun and shade</option><option>Mostly shade</option><option>Not sure</option></select></div>
 <div><label for="f-when">When do you want it installed?</label><select id="f-when" name="timeline"><option>As soon as possible</option><option>Within 30 days</option><option>1–3 months</option><option>Just researching</option></select></div>
 <div><label for="f-grass">Grass type</label><select id="f-grass" name="grass">{grass_opts}</select></div>
 <div><label for="f-size">Approximate area</label><select id="f-size" name="size"><option>Not sure</option><option>Under 1,000 sq ft</option><option>1,000–3,000 sq ft</option><option>3,000–6,000 sq ft</option><option>6,000+ sq ft</option></select></div>
-<div class="full"><label for="f-msg">Tell us about the project</label><textarea id="f-msg" name="message" placeholder="Sun or shade? Old lawn to remove? Slopes, timing, HOA rules?"></textarea></div>
+<div class="full"><label for="f-msg">Tell us about the project</label><textarea id="f-msg" name="message" placeholder="Sun or shade? Old lawn to remove? Slopes, timing, HOA rules, beds that need mulch or pine straw?"></textarea></div>
 <div class="full center"><button class="btn" type="submit">Send My Quote Request</button><p class="form-note" style="margin-top:10px">We only use your information to respond to your request.</p></div>
 </div>
 </form>
@@ -206,8 +239,13 @@ PROCESS = [("Measure & Plan","We visit, measure, check sun and soil, and recomme
            ("Clear & Prep","We remove old turf and weeds, loosen compacted clay, add amendments where needed and grade for drainage."),
            ("Lay Fresh Sod","Fresh-cut sod goes down tight with staggered seams, cut cleanly around beds, walks and trees, then rolled."),
            ("Water & Root","We water it in the same day and leave a written watering and first-mow plan for the weeks ahead.")]
-def steps_html(hl="h3"):
-    return '<ol class="steps">' + "".join(f'<li><{hl}>{t}</{hl}><p>{d}</p></li>' for t,d in PROCESS) + '</ol>'
+def steps_html(hl="h3", steps=None):
+    data = PROCESS if steps is None else steps
+    return '<ol class="steps">' + "".join(f'<li><{hl}>{e(t)}</{hl}><p>{e(d)}</p></li>' for t,d in data) + '</ol>'
+
+def also_offered():
+    tiles = "".join(f'<a class="tile" href="{s["path"]}"><h3>{e(s["nav"])}</h3><p>{e(s["tile"])}</p></a>' for s in BED_SERVICES)
+    return f'''<div class="also-offered"><h2 class="center">Also offered: <strong>mulch &amp; pine straw</strong></h2><p class="center narrow" style="margin:0 auto 22px">{e(ALSO_OFFERED_INTRO)}</p><div class="cols-2">{tiles}</div></div>'''
 
 PRICING_P = ("We quote sod installation by the job. The price is driven mainly by square footage and the grass you choose — zoysia typically costs more per square foot than Bermuda or centipede — plus how much old turf and debris we need to remove, how much grading and soil prep your yard needs, delivery access, and any slopes or tight gates. After a free on-site visit we give you a clear, itemized quote covering removal, prep, sod, delivery and installation. We do not publish a single price because those factors change from yard to yard.")
 TIMELINE_P = ("Most residential yards are prepped and laid in one to two days. Larger properties, heavy grading or old-lawn removal can add time. Warm-season grasses such as Bermuda, zoysia, St. Augustine and centipede root fastest from late spring through summer. Tall fescue is best installed in fall. We include a timeline with your quote.")
@@ -264,6 +302,7 @@ def build_home():
       <div class="overlap-card"><h2>The Right Grass for Georgia Yards</h2><p>Sun, shade, kids, dogs, HOA rules: the best sod depends on your yard. We install the grasses that do well around Atlanta and help you pick the right one.</p><a href="/sod-installation/#grass-types">Compare grass types →</a></div>
     </div>
     <div class="cols-3" style="margin-top:48px">{grass_cards}<a class="tile" href="/faq/"><h3>Not sure?</h3><p>Read our sod FAQ or ask us during your free quote.</p></a></div>
+    {also_offered()}
   </div>
 </section>
 
@@ -339,14 +378,63 @@ def build_service():
 <aside class="sidebar">
 <div class="side-box"><h2>Get a Free Quote</h2><p>We'll measure, recommend a grass and give you a clear, itemized price.</p><a class="btn" href="/contact/">Request a Quote</a><p style="margin:12px 0 0"><a href="tel:{PHONE_TEL}">{PHONE}</a></p></div>
 <div class="side-box"><h2>Sod Types</h2><ul>{"".join(f'<li><a href="/sod-installation/{g["slug"]}/">{g["full"]}</a></li>' for g in GRASSES)}</ul></div>
+<div class="side-box"><h2>Also offered</h2><ul><li><a href="/mulch-installation/">Mulch Installation</a></li><li><a href="/pine-straw-installation/">Pine Straw Installation</a></li></ul><p style="margin:12px 0 0">Figured by the cubic yard and by the bale. Usually added to a sod quote.</p></div>
 <div class="side-box"><h2>Service Areas</h2><ul>{"".join(f'<li><a href="/service-areas/{c["slug"]}/">{c["name"]}</a></li>' for c in CITIES)}</ul></div>
 </aside>
 </div></section>
-<section class="bg-cream"><div class="container"><h2 class="center">Explore <strong>Grass Types</strong></h2><div class="cols-3" style="margin-top:28px">{cards}</div></div></section>
+<section class="bg-cream"><div class="container"><h2 class="center">Explore <strong>Grass Types</strong></h2><div class="cols-3" style="margin-top:28px">{cards}</div>{also_offered()}</div></section>
 {cta_band()}
 <section class="bg-pattern"><div class="container narrow" style="margin:0 auto">{faq_block(faqs,"Sod Installation FAQ")}</div></section>
 </main>''' + footer()
     write("/sod-installation/", body, "0.9")
+
+def build_bed(s):
+    path = s["path"]
+    crumbs = [("Home","/"),(s["nav"],path)]
+    faqs = s["faqs"]
+    area = [{"@type":"City","name":c["name"]+", GA"} for c in CITIES]
+    schemas = [business_schema(), service_schema(s["h1"], s["desc"], area, path, s["service_type"]), faq_schema(faqs), crumb_schema(crumbs)]
+    included = "".join(f'<li><strong>{e(t)}.</strong> {e(d)}</li>' for t,d in s["included"])
+    grass_links = ", ".join(f'<a href="/sod-installation/{g["slug"]}/">{e(g["full"])}</a>' for g in GRASSES)
+    city_links = ", ".join(f'<a href="/service-areas/{c["slug"]}/">{e(c["name"])}</a>' for c in CITIES)
+    other = next(o for o in BED_SERVICES if o["path"] != path)
+    grass_side = "".join(f'<li><a href="/sod-installation/{g["slug"]}/">{g["full"]}</a></li>' for g in GRASSES)
+    city_side = "".join(f'<li><a href="/service-areas/{c["slug"]}/">{c["name"]}</a></li>' for c in CITIES)
+    body = head(s["title"], s["desc"], path, schemas, preload=s["img"]) + header(path) + page_hero(s["h1"], s["hero"], s["img"], s["alt"], crumbs) + f'''
+<main id="main">
+<section class="bg-pattern"><div class="container content-grid">
+<div class="prose">
+<h2>What is {e(s["name"])} installation?</h2>
+<p>{e(s["answer"])}</p>
+
+<h2>What's included</h2>
+<ul>{included}</ul>
+
+<h2>How does {e(s["name"])} installation work?</h2>
+<p>{e(s["process_lead"])}</p>
+{steps_html("h3", s["steps"])}
+
+<h2>How are coverage and pricing figured?</h2>
+<p>{e(s["pricing"])}</p>
+
+<h2>When is the right time of year?</h2>
+<p>{e(s["timing"])}</p>
+
+<h2>Why bundle it with a sod installation?</h2>
+<p>{e(s["bundle"])}</p>
+<p>Sod stays the primary service. See how <a href="/sod-installation/">sod installation</a> works and compare {grass_links}. We serve <a href="/service-areas/">metro Atlanta</a>, including {city_links}. <a href="/contact/">Request a quote</a> to add {e(s["name"])} to a lawn project, or read about <a href="{other["path"]}">{e(other["nav"]).lower()}</a>.</p>
+</div>
+<aside class="sidebar">
+<div class="side-box"><h2>Get a Free Quote</h2><p>We'll look at the beds and the lawn, then send one itemized quote. No published price list.</p><a class="btn" href="/contact/">Request a Quote</a><p style="margin:12px 0 0"><a href="tel:{PHONE_TEL}">{PHONE}</a></p></div>
+<div class="side-box"><h2>Sod Installation</h2><ul><li><a href="/sod-installation/">Sod installation process</a></li>{grass_side}</ul></div>
+<div class="side-box"><h2>Also offered</h2><ul><li><a href="{other["path"]}">{e(other["nav"])}</a></li></ul></div>
+<div class="side-box"><h2>Service Areas</h2><ul>{city_side}</ul></div>
+</aside>
+</div></section>
+{cta_band(f'Add {e(s["cta_name"])} to Your <strong>Lawn Project</strong>?', s["cta_text"])}
+<section class="bg-pattern"><div class="container narrow" style="margin:0 auto">{faq_block(faqs, f'{e(s["nav"])} FAQ')}</div></section>
+</main>''' + footer()
+    write(path, body, "0.7")
 
 def build_grass(g):
     path=f'/sod-installation/{g["slug"]}/'
@@ -467,7 +555,7 @@ def build_city(c):
 # --------------------------- ABOUT / FAQ / CONTACT ---------------------------
 def build_about():
     crumbs=[("Home","/"),("About","/about/")]
-    faqs=[("What does Southern Sod do?","Southern Sod is a sod installation company. We remove old lawns, prepare and grade the soil, and install new Bermuda, zoysia, St. Augustine, centipede and tall fescue sod for homes and new construction around Atlanta."),
+    faqs=[("What does Southern Sod do?","Southern Sod is a sod installation company. We remove old lawns, prepare and grade the soil, and install new Bermuda, zoysia, St. Augustine, centipede and tall fescue sod for homes and new construction around Atlanta. Mulch and pine straw are secondary services, usually done with a sod project."),
           ("What areas do you serve?","Atlanta, Marietta, Alpharetta, Roswell, Sandy Springs, Decatur, Smyrna and Johns Creek, plus nearby communities. Ask us about your address."),
           ("How do estimates work?","Request a quote online or by phone. We schedule a free on-site visit to measure, check sun, soil and drainage, and then send a clear, itemized price."),
           ("Who owns Southern Sod?","Southern Sod is owned and run by Cameron Turley. [Placeholder: confirm how you want the owner listed.]"),
@@ -476,24 +564,25 @@ def build_about():
     services="".join(f'<h3><a href="/sod-installation/{g["slug"]}/">{g["full"]} Installation</a></h3><p>{e(" ".join(first(x) for x in sentences(g["lead"])[:2]))}</p>' for g in GRASSES)
     areas=", ".join(f'<a href="/service-areas/{c["slug"]}/">{c["name"]}</a>' for c in CITIES)
     ph=lambda t:f'<span class="placeholder">[{t}]</span>'
-    facts=[("Company name","Southern Sod"),("What we do","Sod installation: old lawn removal, grading, soil prep and new sod"),("Founder / owner","Cameron Turley"),("Founded",ph("Year founded")),("Based in","Atlanta, GA (service-area business)"),("Service areas",areas),
+    facts=[("Company name","Southern Sod"),("What we do","Sod installation: old lawn removal, grading, soil prep and new sod. Mulch and pine straw are also available with a lawn project."),("Founder / owner","Cameron Turley"),("Founded",ph("Year founded")),("Based in","Atlanta, GA (service-area business)"),("Service areas",areas),
            ("Grass types",", ".join(f'<a href="/sod-installation/{g["slug"]}/">{g["name"]}</a>' for g in GRASSES)),("Who we work with","Homeowners, home builders and remodelers, property managers"),
-           ("Hours",e(HOURS)),("Estimates","Free on-site quotes"),("Licenses & insurance",ph("Add real details or remove this row")),("Warranty",ph("Add your real workmanship/sod guarantee or remove")),
+           ("Hours",e(HOURS)),("Estimates","Free on-site quotes"),("Licenses &amp; insurance",ph("Add real details or remove this row")),("Warranty",ph("Add your real workmanship/sod guarantee or remove")),
            ("Financing",ph("Add if offered, or remove")),("Phone",f'<a href="tel:{PHONE_TEL}">{PHONE}</a>'),("Email",f'<a href="mailto:{EMAIL}">{EMAIL}</a>'),("Website",f'<a href="{SITE}/">{SITE.replace("https://","")}</a>'),("Social profiles",ph("Add Google Business Profile, Facebook, Instagram links"))]
     ftable="".join(f'<tr><th scope="row">{k}</th><td>{v}</td></tr>' for k,v in facts)
     body = head("About Southern Sod | Atlanta Sod Installation Company","Southern Sod is an Atlanta sod installation company owned by Cameron Turley. What we do, where we work, how hiring us works and key company facts.","/about/",schemas,preload="front-yard-lawn") + header("/about/") + page_hero("About Southern Sod","Southern Sod is a sod installation company serving homeowners and builders throughout Atlanta and the surrounding suburbs.","front-yard-lawn","Well-kept green front lawn in front of a suburban home",crumbs) + f'''
 <main id="main">
 <section class="bg-pattern"><div class="container content-grid">
 <div class="prose">
-<p style="font-size:1.15rem"><strong>Southern Sod installs new sod lawns for homes and new construction in Atlanta, Marietta, Alpharetta, Roswell, Sandy Springs, Decatur, Smyrna and Johns Creek.</strong> We do one job: getting a new lawn into the ground the right way, from old-turf removal and soil prep to the first watering.</p>
+<p style="font-size:1.15rem"><strong>Southern Sod installs new sod lawns for homes and new construction in Atlanta, Marietta, Alpharetta, Roswell, Sandy Springs, Decatur, Smyrna and Johns Creek.</strong> The main job is getting a new lawn into the ground the right way, from old-turf removal and soil prep to the first watering. <a href="/mulch-installation/">Mulch</a> and <a href="/pine-straw-installation/">pine straw</a> are available when the beds should be finished at the same time.</p>
 
 <h2>What We Do</h2>
 <p>Every job starts with our <a href="/sod-installation/">full sod installation process</a>: measure and plan, clear and prep, lay fresh sod, water and root. We install the grasses that do well in metro Atlanta:</p>
 {services}
+<p>Bed work, usually on the same visit as the lawn: <a href="/mulch-installation/">mulch installation</a> (figured by the cubic yard) and <a href="/pine-straw-installation/">pine straw installation</a> (figured by the bale).</p>
 
 <h2>What Makes Us Different</h2>
 <ul>
-<li><strong>We only install sod.</strong> We're not a mowing company that sometimes lays grass. Prep and installation are the whole job.</li>
+<li><strong>Sod is the job.</strong> We're not a mowing company that sometimes lays grass. Prep and installation are the whole lawn job. When the beds need it, we also install <a href="/mulch-installation/">mulch</a> and <a href="/pine-straw-installation/">pine straw</a>, usually on the same visit.</li>
 <li><strong>Old lawn removed, every time.</strong> We don't lay sod over existing grass and weeds.</li>
 <li><strong>Grass picked for your light.</strong> We check sun and shade on site and will recommend fescue or zoysia over Bermuda when the yard calls for it, even when it's not the bigger ticket.</li>
 <li><strong>Written aftercare.</strong> Every install comes with a watering and first-mow plan.</li>
@@ -551,7 +640,8 @@ def build_faq():
 <section class="bg-pattern"><div class="container narrow" style="margin:0 auto">
 {faq_block(GENERAL_FAQS,"General Sod Questions")}
 <div class="faq"><h2>Questions About Grass Types</h2>{grass_faq}</div>
-<p style="margin-top:24px">Have a question we didn't cover? <a href="/contact/">Ask us directly</a> or call <a href="tel:{PHONE_TEL}">{PHONE}</a>.</p>
+<p style="margin-top:24px">Secondary services, usually booked with sod: <a href="/mulch-installation/">mulch installation</a> and <a href="/pine-straw-installation/">pine straw installation</a>.</p>
+<p>Have a question we didn't cover? <a href="/contact/">Ask us directly</a> or call <a href="tel:{PHONE_TEL}">{PHONE}</a>.</p>
 </div></section>
 {cta_band()}
 </main>''' + footer()
@@ -599,7 +689,7 @@ def build_meta():
     lines = [
         "# Southern Sod",
         "",
-        "Southern Sod is a sod installation company serving Atlanta, GA and surrounding suburbs. We remove old lawns, prepare and grade the soil, and install Bermuda, zoysia, St. Augustine, centipede and tall fescue sod.",
+        "Southern Sod is a sod installation company serving Atlanta, GA and surrounding suburbs. We remove old lawns, prepare and grade the soil, and install Bermuda, zoysia, St. Augustine, centipede and tall fescue sod. Mulch installation and pine straw installation are secondary services, usually bundled with a sod job.",
         "",
         f"Contact: {PHONE} | {EMAIL}",
         "",
@@ -610,6 +700,8 @@ def build_meta():
     ]
     for g in GRASSES:
         lines.append(f"- [{g['full']} installation]({url('/sod-installation/'+g['slug']+'/')}): {first(g['lead'])}")
+    for s in BED_SERVICES:
+        lines.append(f"- [{s['nav']}]({url(s['path'])}): Secondary service. {s['llms']}")
     lines.append(f"- [Service areas]({url('/service-areas/')}): Metro Atlanta cities where Southern Sod installs sod.")
     for c in CITIES:
         lines.append(f"- [Sod installation in {c['name']}]({url('/service-areas/'+c['slug']+'/')}): Local sod installation for {c['name']}, GA, including grass advice and how hiring works.")
@@ -629,6 +721,7 @@ def build_meta():
 if __name__ == "__main__":
     build_home(); build_service()
     for g in GRASSES: build_grass(g)
+    for s in BED_SERVICES: build_bed(s)
     build_areas_hub()
     for c in CITIES: build_city(c)
     build_about(); build_faq(); build_contact(); build_thanks(); build_meta()

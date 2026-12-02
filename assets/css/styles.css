@@ -50,8 +50,14 @@ p{margin:0 0 1.1em}
 .header-phone small{font-family:var(--serif);font-size:.72rem;color:var(--green)}
 .main-nav ul{list-style:none;margin:0;padding:0;display:flex;gap:4px}
 .main-nav a{display:block;padding:4px 10px;font-size:.88rem;font-weight:600;color:var(--green-dark);text-decoration:none;border-radius:var(--radius)}
-.main-nav a:hover,.main-nav a[aria-current="page"]{background:var(--green);color:#fff}
+.main-nav a:hover,.main-nav a[aria-current]{background:var(--green);color:#fff}
+.main-nav .has-sub{position:relative}
+.main-nav .subnav{display:flex;flex-direction:column;gap:0;position:absolute;top:100%;left:0;min-width:250px;background:var(--cream);border:1px solid var(--tan);padding:6px;box-shadow:0 10px 24px rgba(0,0,0,.08);z-index:5;opacity:0;visibility:hidden;pointer-events:none}
+.main-nav .has-sub:hover>.subnav,.main-nav .has-sub:focus-within>.subnav,.main-nav .has-sub.open>.subnav{opacity:1;visibility:visible;pointer-events:auto}
+.main-nav .subnav a{white-space:nowrap}
 .nav-toggle{display:none;background:var(--green);color:#fff;border:0;border-radius:var(--radius);padding:8px 12px;font-size:1rem;cursor:pointer}
+.also-offered{margin-top:56px}
+.also-offered h2{margin-bottom:.35em}
 
 /* Hero */
 .hero{position:relative;min-height:62vh;display:flex;align-items:center;justify-content:center;text-align:center;color:#fff;overflow:hidden;background:var(--ink)}
@@ -210,6 +216,9 @@ textarea{min-height:130px;resize:vertical}
   .main-nav.open{display:block}
   .main-nav ul{flex-direction:column;padding:8px 0}
   .main-nav a{padding:10px 8px;font-size:1rem;border-bottom:1px solid var(--tan);border-radius:0}
+  .main-nav .has-sub{position:static}
+  .main-nav .subnav{position:static;opacity:1;visibility:visible;pointer-events:auto;min-width:0;background:transparent;border:0;box-shadow:none;padding:0 0 0 12px}
+  .main-nav .subnav a{white-space:normal;font-size:.95rem}
   .split,.cols-2,.overlap{grid-template-columns:1fr;gap:32px}
   .split.reverse .split-media{order:0}
   .overlap-card{margin:-50px 18px 0}

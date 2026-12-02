@@ -1,6 +1,6 @@
 # Southern Sod
 
-Southern Sod is a sod installation company serving Atlanta, GA and surrounding suburbs. We remove old lawns, prepare and grade the soil, and install Bermuda, zoysia, St. Augustine, centipede and tall fescue sod.
+Southern Sod is a sod installation company serving Atlanta, GA and surrounding suburbs. We remove old lawns, prepare and grade the soil, and install Bermuda, zoysia, St. Augustine, centipede and tall fescue sod. Mulch installation and pine straw installation are secondary services, usually bundled with a sod job.
 
 Contact: (404) 555-XXXX | hello@southernsod.example
 
@@ -13,6 +13,8 @@ Contact: (404) 555-XXXX | hello@southernsod.example
 - [St. Augustine Grass Sod installation](https://www.southernsod.example/sod-installation/st-augustine-sod/): St. Augustine has broad, blue-green blades and good shade tolerance for a warm-season grass.
 - [Centipede Grass Sod installation](https://www.southernsod.example/sod-installation/centipede-sod/): Centipede is often called the 'lazy man's grass' for good reason.
 - [Tall Fescue Sod installation](https://www.southernsod.example/sod-installation/fescue-sod/): Tall fescue is the go-to for shady yards in north Georgia.
+- [Mulch Installation](https://www.southernsod.example/mulch-installation/): Secondary service. Mulch for metro Atlanta beds, figured by the cubic yard, usually refreshed in spring, often installed with sod. No published price.
+- [Pine Straw Installation](https://www.southernsod.example/pine-straw-installation/): Secondary service. Pine straw for metro Atlanta beds, figured by the bale, usually refreshed in fall and spring, often installed with sod. No published price.
 - [Service areas](https://www.southernsod.example/service-areas/): Metro Atlanta cities where Southern Sod installs sod.
 - [Sod installation in Atlanta](https://www.southernsod.example/service-areas/atlanta/): Local sod installation for Atlanta, GA, including grass advice and how hiring works.
 - [Sod installation in Marietta](https://www.southernsod.example/service-areas/marietta/): Local sod installation for Marietta, GA, including grass advice and how hiring works.
