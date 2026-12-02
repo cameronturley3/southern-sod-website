@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """Static site generator for Southern Sod. Run: python3 _build/build.py
 Edit the CONFIG block (real phone/email/domain) then rebuild."""
-import json, os, html, datetime, re
+import hashlib, json, os, html, datetime, re
 from content import GRASSES, CITIES, GENERAL_FAQS, BED_SERVICES, ALSO_OFFERED_INTRO
 
 # ===================== CONFIG: REPLACE PLACEHOLDERS =====================
@@ -17,6 +17,15 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 TODAY = datetime.date.today().isoformat()
 e = html.escape
 PAGES = []  # (path, priority)
+_ASSET_HASHES = {}
+
+def asset(path):
+    """Root-relative URL with a short content hash, so a changed file gets a new URL."""
+    if path not in _ASSET_HASHES:
+        full = os.path.join(ROOT, path.lstrip("/"))
+        with open(full, "rb") as fh:
+            _ASSET_HASHES[path] = hashlib.sha256(fh.read()).hexdigest()[:8]
+    return f"{path}?v={_ASSET_HASHES[path]}"
 
 LOGO_SVG = '''<svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="#56722c"/><path d="M10 34c4-1 8-1 14-1s10 0 14 1" stroke="#f5f0e7" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M14 33c0-6 1-11 3-15M20 33c0-7 1-13 4-19M27 33c0-6 2-12 6-16M33 33c0-4 1-7 3-10" stroke="#f5f0e7" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg>'''
 
@@ -122,7 +131,7 @@ def head(title, desc, path, schemas, og_img="og-southern-sod.jpg", noindex=False
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&family=Playfair+Display:wght@400;700&display=swap" media="print" onload="this.media='all'">
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&family=Playfair+Display:wght@400;700&display=swap"></noscript>
 {pre}
-<link rel="stylesheet" href="/assets/css/styles.css">
+<link rel="stylesheet" href="{asset('/assets/css/styles.css')}">
 {ld}
 </head>
 <body>
@@ -181,7 +190,7 @@ def footer():
   <div class="container footer-bottom"><span>&copy; <span id="year">2026</span> Southern Sod. All rights reserved.</span><span>Sod installation in Atlanta, GA and surrounding communities.</span></div>
 </footer>
 <div class="mobile-bar"><a href="tel:{PHONE_TEL}">Call Now</a><a href="/contact/">Free Quote</a></div>
-<script src="/assets/js/main.js" defer></script>
+<script src="{asset('/assets/js/main.js')}" defer></script>
 </body>
 </html>
 '''
