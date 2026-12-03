@@ -78,14 +78,13 @@ p{margin:0 0 1.1em}
 section{padding:80px 0}
 .bg-cream{background:var(--cream)}
 .bg-pattern{background-color:#fff}
-/* Fixed line-art, behind section backgrounds' text and above the flat color.
-   position:fixed (not background-attachment) so iOS can scroll it. */
+/* Fixed solid leaves and sprigs. position:fixed, not background-attachment. */
 .scroll-flora{position:fixed;inset:0;z-index:1;pointer-events:none;overflow:hidden}
-.flora{position:absolute;overflow:visible}
-.flora-a{left:-8vw;top:4vh;width:min(46vw,560px);height:auto;opacity:.065}
-.flora-b{right:-12vw;top:22vh;width:min(40vw,520px);height:auto;opacity:.05}
-.flora-c{left:-6vw;top:58vh;width:min(34vw,420px);height:auto;opacity:.055}
-.flora-d{right:-4vw;top:68vh;width:min(32vw,400px);height:auto;opacity:.07}
+.flora{position:absolute;overflow:visible;transform-origin:center center}
+.flora-a{left:1.5vw;top:1vh;transform:rotate(-40deg)}
+.flora-b{right:2vw;top:0;transform:rotate(28deg)}
+.flora-c{left:3vw;top:56vh;transform:rotate(50deg)}
+.flora-d{right:1.5vw;top:52vh;transform:rotate(-48deg)}
 .bg-pattern>*,.bg-cream>*{position:relative;z-index:2}
 .hero,.cta-band,.bleed,.site-footer{position:relative;z-index:2}
 .border-tan{border-top:4px solid var(--tan);border-bottom:4px solid var(--tan)}
@@ -255,8 +254,8 @@ textarea{min-height:130px;resize:vertical}
 @media (max-width:860px){
   .scroll-flora{position:absolute;height:auto;overflow:visible}
   .flora-b,.flora-d{display:none}
-  .flora-a{top:28rem;width:58vw;opacity:.05}
-  .flora-c{top:78rem;left:-10vw;width:52vw;opacity:.045}
+  .flora-a{left:0;top:8rem;width:140px;height:auto;transform:rotate(-28deg)}
+  .flora-c{left:auto;right:0;top:46rem;width:130px;height:auto;transform:rotate(34deg)}
   .header-inner{flex-wrap:wrap}
   .header-actions .btn-dark,.header-phone{display:none}
   .nav-toggle{display:block}
@@ -282,7 +281,8 @@ textarea{min-height:130px;resize:vertical}
 @media (prefers-reduced-motion:reduce){
   .scroll-flora{position:absolute;height:auto;overflow:visible}
   .flora-b,.flora-d{display:none}
-  .flora-a,.flora-c{opacity:.04}
+  .flora-a{left:0;top:8rem;width:140px;height:auto;transform:rotate(-28deg)}
+  .flora-c{left:auto;right:0;top:46rem;width:130px;height:auto;transform:rotate(34deg)}
 }
 @media (max-width:600px){
   .cols-4,.cols-3,.steps,.form-grid,.footer-grid{grid-template-columns:1fr}
