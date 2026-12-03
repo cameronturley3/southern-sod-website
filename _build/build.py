@@ -29,7 +29,7 @@ def asset(path):
 
 LOGO_SVG = '''<svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="#56722c"/><path d="M10 34c4-1 8-1 14-1s10 0 14 1" stroke="#f5f0e7" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M14 33c0-6 1-11 3-15M20 33c0-7 1-13 4-19M27 33c0-6 2-12 6-16M33 33c0-4 1-7 3-10" stroke="#f5f0e7" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg>'''
 
-# Solid leaves and grass sprigs for the fixed background. Fill is brand green
+# Solid leaves and grass clumps for the fixed background. Fill is brand green
 # at low opacity; white veins read as lighter cuts. Original shapes.
 _LEAF = (
  '<svg class="flora {cls}" viewBox="0 0 160 230" width="176" height="253">'
@@ -43,19 +43,18 @@ _LEAF = (
  '<path d="M80 156L56 148M80 156l24-8"/>'
  '</g></svg>'
 )
-_SPRIG = (
- '<svg class="flora {cls}" viewBox="0 0 140 220" width="160" height="251">'
- '<path fill="#56722c" fill-opacity="0.075" d="M67 6h6l2 206h-10z"/>'
- '<path fill="#56722c" fill-opacity="0.075" d="M67 52C36 40 18 58 24 78c10-6 28-12 43-14z"/>'
- '<path fill="#56722c" fill-opacity="0.075" d="M73 88c32-8 50 8 44 28-12-6-30-14-44-16z"/>'
- '<path fill="#56722c" fill-opacity="0.075" d="M67 124C34 114 16 132 22 152c12-6 30-14 45-16z"/>'
- '<path fill="#56722c" fill-opacity="0.075" d="M73 160c30-6 48 10 42 28-12-8-28-16-42-16z"/>'
- '<g fill="none" stroke="#fff" stroke-width="1.15" stroke-linecap="round" stroke-opacity="0.85">'
- '<path d="M70 14v190"/>'
- '<path d="M66 60L34 70M74 96l32 8M66 132L34 144M74 168l30 10"/>'
+_GRASS = (
+ '<svg class="flora {cls}" viewBox="0 0 140 260" width="134" height="248">'
+ '<path fill="#56722c" fill-opacity="0.075" d="M66 246C46 188 24 118 32 60L38 42C52 108 64 188 74 244Z"/>'
+ '<path fill="#56722c" fill-opacity="0.075" d="M65 250C64 158 66 78 68 14L74 4C76 78 78 162 76 250Z"/>'
+ '<path fill="#56722c" fill-opacity="0.075" d="M74 246C94 188 116 118 108 60L102 42C88 108 76 188 66 244Z"/>'
+ '<g fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round" stroke-opacity="0.9">'
+ '<path d="M69 214C52 160 42 112 40 64"/>'
+ '<path d="M70 216C70 140 71 78 71 24"/>'
+ '<path d="M71 214C90 160 100 114 100 64"/>'
  '</g></svg>'
 )
-FLORA = '<div class="scroll-flora" aria-hidden="true">' + _LEAF.format(cls="flora-a") + _SPRIG.format(cls="flora-b") + _SPRIG.format(cls="flora-c") + _LEAF.format(cls="flora-d") + '</div>'
+FLORA = '<div class="scroll-flora" aria-hidden="true">' + _LEAF.format(cls="flora-a") + _GRASS.format(cls="flora-b") + _GRASS.format(cls="flora-c") + _LEAF.format(cls="flora-d") + '</div>'
 
 ICON_GRADE = '<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M4 50h56"/><path d="M8 50c6-8 14-12 24-12s18 4 24 12"/><path d="M20 30l8-16 8 16"/><path d="M28 14v24"/></svg>'
 ICON_DROP = '<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 6C24 20 16 28 16 38a16 16 0 0 0 32 0C48 28 40 20 32 6z"/><path d="M24 40a8 8 0 0 0 8 8"/></svg>'

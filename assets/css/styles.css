@@ -78,12 +78,12 @@ p{margin:0 0 1.1em}
 section{padding:80px 0}
 .bg-cream{background:var(--cream)}
 .bg-pattern{background-color:#fff}
-/* Fixed solid leaves and sprigs. position:fixed, not background-attachment. */
+/* Fixed solid leaves and grass clumps. position:fixed, not background-attachment. */
 .scroll-flora{position:fixed;inset:0;z-index:1;pointer-events:none;overflow:hidden}
 .flora{position:absolute;overflow:visible;transform-origin:center center}
 .flora-a{left:1.5vw;top:1vh;transform:rotate(-40deg)}
-.flora-b{right:2vw;top:0;transform:rotate(28deg)}
-.flora-c{left:3vw;top:56vh;transform:rotate(50deg)}
+.flora-b{right:2vw;top:0;transform:rotate(24deg)}
+.flora-c{left:3vw;top:56vh;transform:rotate(-22deg)}
 .flora-d{right:1.5vw;top:52vh;transform:rotate(-48deg)}
 .bg-pattern>*,.bg-cream>*{position:relative;z-index:2}
 .hero,.cta-band,.bleed,.site-footer{position:relative;z-index:2}
