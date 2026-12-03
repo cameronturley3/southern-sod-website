@@ -1,3 +1,5 @@
 [build]
   publish = "."
+  # Skip the build unless this is production (main). Exit 0 cancels the build.
+  ignore = "[ \"$BRANCH\" != \"main\" ]"
 # Site is pre-built. To rebuild after edits run: python3 _build/build.py
