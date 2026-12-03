@@ -198,7 +198,7 @@ def header(active):
     items = "".join(parts)
     return f'''<header class="site-header">
   <div class="header-inner">
-    <a class="logo" href="/">{LOGO_SVG}<span class="logo-text"><span class="logo-name">Southern Sod</span><span class="logo-tag">Atlanta Sod Installation</span></span></a>
+    <a class="logo" href="/"><img class="logo-mark" src="{asset('/assets/img/logo-ssg.webp')}" width="280" height="112" alt="Southern Sod Group"></a>
     <div class="header-right">
       <div class="header-actions">
         <a class="btn" href="/contact/">Get a Free Quote</a>
@@ -341,11 +341,13 @@ def build_home():
 
 <section class="bg-cream border-tan">
   <div class="container split">
-    <div class="split-media media-frame">{img("sod-roll-install","Southern Sod installer unrolling a fresh roll of sod onto prepared soil")}<div class="media-caption">We prep it. We lay it. We root it.</div></div>
+    <div class="split-media media-frame"><img src="{asset('/assets/img/sod-rolls-800.webp')}" srcset="{asset('/assets/img/sod-rolls-800.webp')} 800w, {asset('/assets/img/sod-rolls.webp')} 1320w" sizes="(max-width: 860px) 100vw, 50vw" width="1320" height="1278" alt="Installer unrolling fresh sod over prepared soil in Atlanta" loading="lazy" decoding="async"></div>
     <div>
-      <h2>A Better Lawn, <strong>Without the Wait</strong></h2>
-      <p>Seeding a lawn in Georgia clay can take seasons. Sod gives you a full, green yard in a day or two. The catch is that sod is only as good as the ground under it. Southern Sod focuses on the part most people skip: clearing the old lawn, fixing the grade and preparing the soil so your new grass actually takes.</p>
-      <p>We install sod for homeowners, builders and property managers across <a href="/service-areas/atlanta/">Atlanta</a> and nearby suburbs.</p>
+      <h2>A Better Lawn, <strong>Without the Guesswork</strong></h2>
+      <p>Growing a new lawn from seed can be extremely difficult in Atlanta. Georgia\u2019s dense clay soil, heavy rain, summer heat and constant weed pressure makes it hard for seed to germinate evenly and survive long enough to spread. Even with regular watering, seeded lawns often require months of patching, reseeding and weed control before they look established.</p>
+      <p>Sod gives homeowners a much more predictable starting point. You get mature grass and full coverage immediately, while the root system begins establishing into the soil below.</p>
+      <p>The key is preparing that soil correctly. Southern Sod removes the existing lawn, corrects grading issues and meticulously prepares the ground before installation so your new sod has the drainage, soil contact and conditions it needs to thrive.</p>
+      <p>For Atlanta homeowners who want a full, healthy lawn without gambling on seed, sod is often the faster and more reliable option towards building your dream yard.</p>
       <a class="btn" href="/contact/">Request a Quote</a>
     </div>
   </div>
@@ -353,8 +355,8 @@ def build_home():
 
 <section class="bg-pattern">
   <div class="container cols-2 service-cards">
-    <div class="icon-col service-card"><img class="service-icon" src="{asset('/images/icon-residential-sod.png')}" width="512" height="382" alt=""><div><h2 style="font-size:1.7rem"><strong>Residential</strong> Sod Installation</h2><p>Full lawn replacements, front-yard makeovers, backyard renovations after pools or patios, and patchy lawns that just never came back. We match the grass to your sun, soil and how you use the yard.</p><a class="btn" href="/sod-installation/">Learn about residential sod installation</a></div></div>
-    <div class="icon-col service-card"><img class="service-icon" src="{asset('/images/icon-new-construction.png')}" width="512" height="319" alt=""><div><h2 style="font-size:1.7rem"><strong>New Construction</strong> &amp; Builders</h2><p>Finish new homes and remodels with a real lawn, not seed and straw. We clear construction debris, regrade, amend thin topsoil and lay sod on your schedule.</p><a class="btn" href="/contact/">Talk with us about a new-construction lawn</a></div></div>
+    <div class="icon-col service-card"><img class="service-icon" src="{asset('/images/icon-residential-sod.png')}" width="360" height="246" alt=""><div><h2 style="font-size:1.7rem"><strong>Residential</strong> Sod Installation</h2><p>Full lawn replacements, front-yard makeovers, backyard renovations after pools or patios, and patchy lawns that just never came back. We match the grass to your sun, soil and how you use the yard.</p><a class="btn" href="/sod-installation/">Learn more</a></div></div>
+    <div class="icon-col service-card"><img class="service-icon" src="{asset('/images/icon-new-construction.png')}" width="257" height="206" alt=""><div><h2 style="font-size:1.7rem"><strong>New Construction</strong> &amp; Builders</h2><p>Finish new homes and remodels with a real lawn, not seed and straw. We clear construction debris, regrade, amend thin topsoil and lay sod on your schedule.</p><a class="btn" href="/contact/">Learn more</a></div></div>
   </div>
 </section>
 

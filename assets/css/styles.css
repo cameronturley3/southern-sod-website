@@ -41,6 +41,7 @@ p{margin:0 0 1.1em}
 .header-inner{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:12px 24px;max-width:none;width:100%;margin:0 auto}
 .logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink)}
 .logo svg{width:46px;height:46px;flex:none}
+.logo-mark{height:56px;width:auto;display:block}
 .logo-text{display:flex;flex-direction:column;line-height:1.05}
 .logo-name{font-family:var(--serif);font-size:1.65rem;font-weight:700;color:var(--green)}
 .logo-tag{font-family:var(--serif);font-size:.82rem;color:var(--ink);letter-spacing:.02em}
@@ -96,12 +97,10 @@ section{padding:80px 0}
 .icon-col svg{width:64px;height:64px;flex:none;stroke:var(--green);fill:none;stroke-width:1.6}
 .icon-col h3{font-size:1.6rem}
 .service-cards{align-items:stretch}
-.service-card{align-items:stretch;height:100%}
-.service-card .service-icon{height:auto;flex:none;align-self:flex-start;margin-top:2px}
-.service-cards .service-card:first-child .service-icon{width:116px}
-.service-cards .service-card:nth-child(2) .service-icon{width:164px}
+.service-card{align-items:stretch;height:100%;gap:35px}
+.service-card .service-icon{width:80px;height:auto;flex:none;align-self:flex-start;margin-top:2px}
 .service-card>div{display:flex;flex-direction:column;flex:1;min-width:0}
-.service-card .btn{margin-top:auto;align-self:flex-start;text-align:center}
+.service-card .btn{margin-top:auto;align-self:flex-start;text-align:center;font-size:16px;line-height:1.25;font-weight:400;padding:10.4px 24px;border:none;border-radius:6px}
 
 /* Cards */
 .card{background:#fff;border:1px solid var(--tan);border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column;transition:transform .2s,box-shadow .2s}
@@ -223,6 +222,7 @@ textarea{min-height:130px;resize:vertical}
   .header-inner{min-height:calc(90.6px - 4px);padding:0 var(--header-gutter);gap:2rem}
   .header-right{flex-direction:row;align-items:center;gap:2rem}
   .logo svg{width:43px;height:43px}
+  .logo-mark{height:56px}
   .logo-name{font-size:22px;line-height:1.05}
   .logo-tag{font-size:12px;line-height:1.05}
   .main-nav ul{gap:.35rem}
@@ -234,6 +234,7 @@ textarea{min-height:130px;resize:vertical}
 @media (min-width:861px) and (max-width:1360px){
   .header-inner,.header-right{gap:1rem}
   .logo svg{width:31px;height:31px}
+  .logo-mark{height:48px}
   .logo-name{font-size:16px;line-height:1.05}
   .logo-tag{font-size:10px;line-height:1}
   .main-nav ul{gap:.7rem}
@@ -248,8 +249,8 @@ textarea{min-height:130px;resize:vertical}
   .footer-grid{grid-template-columns:1fr 1fr}
 }
 @media (max-width:860px){
-  .service-cards .service-card:first-child .service-icon{width:72px}
-  .service-cards .service-card:nth-child(2) .service-icon{width:102px}
+  .logo-mark{height:40px}
+  .service-card .service-icon{width:64px}
   .header-inner{flex-wrap:wrap}
   .header-actions .btn-dark,.header-phone{display:none}
   .nav-toggle{display:block}
