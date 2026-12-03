@@ -29,6 +29,32 @@ def asset(path):
 
 LOGO_SVG = '''<svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="#56722c"/><path d="M10 34c4-1 8-1 14-1s10 0 14 1" stroke="#f5f0e7" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M14 33c0-6 1-11 3-15M20 33c0-7 1-13 4-19M27 33c0-6 2-12 6-16M33 33c0-4 1-7 3-10" stroke="#f5f0e7" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg>'''
 
+# Oversized line art for the fixed scroll layer. Strokes follow the logo's
+# grass blades: a baseline, then curves that rise and lean. Original, not a copy.
+FLORA = '''<div class="scroll-flora" aria-hidden="true">
+<svg class="flora flora-a" viewBox="0 0 220 520" fill="none">
+<path d="M28 500c10-70 12-170 34-280 8-40 10-70 8-110" stroke="#56722c" stroke-width="8" stroke-linecap="round"/>
+<path d="M62 500c8-90 22-190 48-310 6-28 8-52 6-78" stroke="#56722c" stroke-width="9" stroke-linecap="round"/>
+<path d="M102 500c4-60 18-150 46-240 10-32 12-58 8-90" stroke="#56722c" stroke-width="7" stroke-linecap="round"/>
+<path d="M138 500c2-40 8-90 20-150 6-28 8-48 6-70" stroke="#56722c" stroke-width="6" stroke-linecap="round"/>
+<path d="M78 500c-8-50-6-120 6-190 6-34 8-60 4-88" stroke="#56722c" stroke-width="6" stroke-linecap="round"/>
+</svg>
+<svg class="flora flora-b" viewBox="0 0 280 480" fill="none">
+<path d="M150 450C148 300 48 210 78 70c28 48 52 110 72 200 18 80 12 140 0 180z" stroke="#56722c" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M150 430c2-90 4-180 2-270" stroke="#56722c" stroke-width="5" stroke-linecap="round"/>
+</svg>
+<svg class="flora flora-c" viewBox="0 0 260 420" fill="none">
+<path d="M70 400c12-60 14-140 36-220 8-28 10-50 8-78" stroke="#56722c" stroke-width="8" stroke-linecap="round"/>
+<path d="M112 400c6-70 18-150 40-230 6-22 8-40 6-64" stroke="#56722c" stroke-width="9" stroke-linecap="round"/>
+<path d="M154 400c2-46 10-100 24-160" stroke="#56722c" stroke-width="6" stroke-linecap="round"/>
+<path d="M96 400c-10-48-8-110 4-170" stroke="#56722c" stroke-width="6" stroke-linecap="round"/>
+</svg>
+<svg class="flora flora-d" viewBox="0 0 300 460" fill="none">
+<path d="M160 430C158 280 250 190 214 60c-22 50-40 110-48 190-8 70-8 130-6 180z" stroke="#56722c" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M156 410c-2-80-2-160 4-250" stroke="#56722c" stroke-width="5" stroke-linecap="round"/>
+</svg>
+</div>'''
+
 ICON_HOME = '<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M8 30 32 10l24 20"/><path d="M14 26v26h36V26"/><path d="M27 52V38h10v14"/><path d="M4 58c10-3 20-3 28-3s18 0 28 3"/></svg>'
 ICON_SOD = '<svg viewBox="0 0 64 64" aria-hidden="true"><rect x="6" y="36" width="52" height="14" rx="2"/><path d="M6 36c4-6 8-8 12-8M18 36c3-7 6-10 10-11M30 36c3-6 7-9 12-10M42 36c3-5 6-7 10-7"/><circle cx="50" cy="20" r="8"/><path d="M50 12v-4M58 20h4M50 28v4"/></svg>'
 ICON_GRADE = '<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M4 50h56"/><path d="M8 50c6-8 14-12 24-12s18 4 24 12"/><path d="M20 30l8-16 8 16"/><path d="M28 14v24"/></svg>'
@@ -136,6 +162,7 @@ def head(title, desc, path, schemas, og_img="og-southern-sod.jpg", noindex=False
 </head>
 <body>
 <a class="skip" href="#main">Skip to main content</a>
+{FLORA}
 '''
 
 def header(active):
