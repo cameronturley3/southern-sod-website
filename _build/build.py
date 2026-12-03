@@ -57,8 +57,6 @@ _SPRIG = (
 )
 FLORA = '<div class="scroll-flora" aria-hidden="true">' + _LEAF.format(cls="flora-a") + _SPRIG.format(cls="flora-b") + _SPRIG.format(cls="flora-c") + _LEAF.format(cls="flora-d") + '</div>'
 
-ICON_HOME = '<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M8 30 32 10l24 20"/><path d="M14 26v26h36V26"/><path d="M27 52V38h10v14"/><path d="M4 58c10-3 20-3 28-3s18 0 28 3"/></svg>'
-ICON_SOD = '<svg viewBox="0 0 64 64" aria-hidden="true"><rect x="6" y="36" width="52" height="14" rx="2"/><path d="M6 36c4-6 8-8 12-8M18 36c3-7 6-10 10-11M30 36c3-6 7-9 12-10M42 36c3-5 6-7 10-7"/><circle cx="50" cy="20" r="8"/><path d="M50 12v-4M58 20h4M50 28v4"/></svg>'
 ICON_GRADE = '<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M4 50h56"/><path d="M8 50c6-8 14-12 24-12s18 4 24 12"/><path d="M20 30l8-16 8 16"/><path d="M28 14v24"/></svg>'
 ICON_DROP = '<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 6C24 20 16 28 16 38a16 16 0 0 0 32 0C48 28 40 20 32 6z"/><path d="M24 40a8 8 0 0 0 8 8"/></svg>'
 
@@ -343,8 +341,8 @@ def build_home():
 
 <section class="bg-pattern">
   <div class="container cols-2 service-cards">
-    <div class="icon-col service-card">{ICON_HOME}<div><h2 style="font-size:1.7rem"><strong>Residential</strong> Sod Installation</h2><p>Full lawn replacements, front-yard makeovers, backyard renovations after pools or patios, and patchy lawns that just never came back. We match the grass to your sun, soil and how you use the yard.</p><a class="btn" href="/sod-installation/">Learn about residential sod installation</a></div></div>
-    <div class="icon-col service-card">{ICON_SOD}<div><h2 style="font-size:1.7rem"><strong>New Construction</strong> &amp; Builders</h2><p>Finish new homes and remodels with a real lawn, not seed and straw. We clear construction debris, regrade, amend thin topsoil and lay sod on your schedule.</p><a class="btn" href="/contact/">Talk with us about a new-construction lawn</a></div></div>
+    <div class="icon-col service-card"><img class="service-icon" src="{asset('/images/icon-residential-sod.png')}" width="512" height="382" alt=""><div><h2 style="font-size:1.7rem"><strong>Residential</strong> Sod Installation</h2><p>Full lawn replacements, front-yard makeovers, backyard renovations after pools or patios, and patchy lawns that just never came back. We match the grass to your sun, soil and how you use the yard.</p><a class="btn" href="/sod-installation/">Learn about residential sod installation</a></div></div>
+    <div class="icon-col service-card"><img class="service-icon" src="{asset('/images/icon-new-construction.png')}" width="512" height="319" alt=""><div><h2 style="font-size:1.7rem"><strong>New Construction</strong> &amp; Builders</h2><p>Finish new homes and remodels with a real lawn, not seed and straw. We clear construction debris, regrade, amend thin topsoil and lay sod on your schedule.</p><a class="btn" href="/contact/">Talk with us about a new-construction lawn</a></div></div>
   </div>
 </section>
 
