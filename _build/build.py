@@ -19,6 +19,20 @@ e = html.escape
 PAGES = []  # (path, priority)
 _ASSET_HASHES = {}
 
+def _base_path():
+    """Site prefix for GitHub Pages. Empty for the production build at /."""
+    raw = os.environ.get("BASE_PATH", "").strip()
+    if raw in ("", "/"):
+        return ""
+    if not raw.startswith("/"):
+        raw = "/" + raw
+    return raw.rstrip("/")
+
+BASE = _base_path()
+# The Pages workflow is the only caller that sets BASE_PATH. That build must
+# stay out of search results; canonicals still use the production SITE url.
+PREVIEW = bool(BASE)
+
 def asset(path):
     """Root-relative URL with a short content hash, so a changed file gets a new URL."""
     if path not in _ASSET_HASHES:
@@ -26,6 +40,28 @@ def asset(path):
         with open(full, "rb") as fh:
             _ASSET_HASHES[path] = hashlib.sha256(fh.read()).hexdigest()[:8]
     return f"{path}?v={_ASSET_HASHES[path]}"
+
+def prefix_html(doc):
+    """Prefix root-absolute asset and page URLs when BASE_PATH is set."""
+    if not BASE:
+        return doc
+    def repl(m):
+        attr, quote, val = m.group(1), m.group(2), m.group(3)
+        if attr in ("srcset", "imagesrcset"):
+            bits = []
+            for piece in val.split(","):
+                piece = piece.strip()
+                if piece.startswith("/") and not piece.startswith("//"):
+                    bits.append(BASE + piece)
+                else:
+                    bits.append(piece)
+            return f"{attr}={quote}{', '.join(bits)}{quote}"
+        if val.startswith("/") and not val.startswith("//"):
+            return f"{attr}={quote}{BASE}{val}{quote}"
+        return m.group(0)
+    return re.sub(
+        r"\b(href|src|action|poster|data-src|imagesrcset|srcset)=([\"'])([^\"']*)\2",
+        repl, doc)
 
 LOGO_SVG = '''<svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="#56722c"/><path d="M10 34c4-1 8-1 14-1s10 0 14 1" stroke="#f5f0e7" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M14 33c0-6 1-11 3-15M20 33c0-7 1-13 4-19M27 33c0-6 2-12 6-16M33 33c0-4 1-7 3-10" stroke="#f5f0e7" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg>'''
 
@@ -108,7 +144,7 @@ def head(title, desc, path, schemas, og_img="og-southern-sod.jpg", noindex=False
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{e(title)}</title>
 <meta name="description" content="{e(desc)}">
-{'<meta name="robots" content="noindex, follow">' if noindex else '<meta name="robots" content="index, follow, max-image-preview:large">'}
+{'<meta name="robots" content="noindex">' if PREVIEW else ('<meta name="robots" content="noindex, follow">' if noindex else '<meta name="robots" content="index, follow, max-image-preview:large">')}
 <link rel="canonical" href="{url(path)}">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Southern Sod">
@@ -244,7 +280,7 @@ def quote_form(heading_level=2, title="Request a Free Quote"):
 def write(path, body_html, priority="0.7", index=True):
     out = os.path.join(ROOT, path.strip("/"), "index.html") if path.endswith("/") else os.path.join(ROOT, path.lstrip("/"))
     os.makedirs(os.path.dirname(out), exist_ok=True)
-    open(out, "w", encoding="utf-8").write(body_html)
+    open(out, "w", encoding="utf-8").write(prefix_html(body_html))
     if index: PAGES.append((path, priority))
 
 PROCESS = [("Measure & Plan","We visit, measure, check sun and soil, and recommend the right grass for each part of your yard."),
@@ -717,10 +753,14 @@ def build_meta():
         f'  <url><loc>{url(p)}</loc><lastmod>{TODAY}</lastmod><priority>{pr}</priority></url>\n' for p,pr in PAGES) + '</urlset>\n'
     open(os.path.join(ROOT,"sitemap.xml"),"w").write(sm)
     bots = ["Googlebot", "Bingbot", "OAI-SearchBot", "ChatGPT-User", "PerplexityBot", "Google-Extended"]
-    groups = ["User-agent: *", "Allow: /", "Disallow: /thank-you/", ""]
-    for bot in bots:
-        groups += [f"User-agent: {bot}", "Allow: /", "Disallow: /thank-you/", ""]
-    groups += [f"Sitemap: {url('/sitemap.xml')}", ""]
+    if PREVIEW:
+        # Preview only. Disallow the whole host path this file is asked about.
+        groups = ["User-agent: *", "Disallow: /", ""]
+    else:
+        groups = ["User-agent: *", "Allow: /", "Disallow: /thank-you/", ""]
+        for bot in bots:
+            groups += [f"User-agent: {bot}", "Allow: /", "Disallow: /thank-you/", ""]
+        groups += [f"Sitemap: {url('/sitemap.xml')}", ""]
     open(os.path.join(ROOT,"robots.txt"),"w").write("\n".join(groups) + "\n")
     lines = [
         "# Southern Sod",
