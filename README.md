@@ -31,3 +31,10 @@ Do not invent or commit a live IndexNow key before the domain is live.
 `robots.txt` explicitly allows Googlebot, Bingbot, OAI-SearchBot, ChatGPT-User, PerplexityBot and Google-Extended, and disallows `/thank-you/`. After you deploy, check Cloudflare Bot Fight Mode / Super Bot Fight Mode (and any Netlify bot or security plugins) so those crawlers are not blocked.
 
 Image credits (Pexels License, free for commercial use): photos 5178034, 5231236, 9996541, 4030037, 21297784, 37601618, 36551708, 31127395, 35420341, 35996696 on pexels.com.
+
+Homepage process and service-area photos, also Pexels License:
+- https://www.pexels.com/photo/a-person-measuring-the-ground-with-a-tape-measure-7763709/ (Grégory Costa) — measuring a yard
+- https://www.pexels.com/photo/a-woman-removing-the-grass-from-the-soil-7728043/ (Greta Hoffman) — soil prep
+- https://www.pexels.com/photo/5231237/ (Anna Shvets) — laying a sod roll
+- https://www.pexels.com/photo/close-up-of-a-sprinkler-25283561/ (Q. Hưng Phạm) — watering a finished lawn
+- https://www.pexels.com/photo/residential-house-4469146/ (Curtis Adams) — brick suburban house and lawn

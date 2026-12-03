@@ -248,9 +248,33 @@ PROCESS = [("Measure & Plan","We visit, measure, check sun and soil, and recomme
            ("Clear & Prep","We remove old turf and weeds, loosen compacted clay, add amendments where needed and grade for drainage."),
            ("Lay Fresh Sod","Fresh-cut sod goes down tight with staggered seams, cut cleanly around beds, walks and trees, then rolled."),
            ("Water & Root","We water it in the same day and leave a written watering and first-mow plan for the weeks ahead.")]
-def steps_html(hl="h3", steps=None):
+# Homepage process photos. Pexels License, free for commercial use.
+# https://www.pexels.com/photo/a-person-measuring-the-ground-with-a-tape-measure-7763709/
+# https://www.pexels.com/photo/a-woman-removing-the-grass-from-the-soil-7728043/
+# https://www.pexels.com/photo/5231237/
+# https://www.pexels.com/photo/close-up-of-a-sprinkler-25283561/
+HOME_STEP_PHOTOS = [
+ ("step-measure","Work boots and a tape measure stretched across bare soil while a yard is measured"),
+ ("step-prep","Gardener pulling old turf and loosening soil before a new lawn goes in"),
+ ("step-lay","Hands unrolling a fresh sod roll onto the ground"),
+ ("step-water","A sprinkler watering a green lawn"),
+]
+
+def steps_html(hl="h3", steps=None, photos=None):
     data = PROCESS if steps is None else steps
-    return '<ol class="steps">' + "".join(f'<li><{hl}>{e(t)}</{hl}><p>{e(d)}</p></li>' for t,d in data) + '</ol>'
+    items = []
+    for i, (t, d) in enumerate(data):
+        if photos and i < len(photos):
+            name, alt = photos[i]
+            head_word, _, rest = t.partition(" ")
+            title = f"<{hl}><strong>{e(head_word)}</strong>" + (f" {e(rest)}" if rest else "") + f"</{hl}>"
+            photo = (f'<img class="step-photo" src="/assets/img/{name}.webp" width="1200" height="800" '
+                     f'alt="{e(alt)}" loading="lazy" decoding="async">')
+            items.append(f'<li>{photo}<div class="step-copy">{title}<p>{e(d)}</p></div></li>')
+        else:
+            items.append(f'<li><{hl}>{e(t)}</{hl}><p>{e(d)}</p></li>')
+    cls = "steps steps-visual" if photos else "steps"
+    return f'<ol class="{cls}">' + "".join(items) + '</ol>'
 
 def also_offered():
     tiles = "".join(f'<a class="tile" href="{s["path"]}"><h3>{e(s["nav"])}</h3><p>{e(s["tile"])}</p></a>' for s in BED_SERVICES)
@@ -289,18 +313,18 @@ def build_home():
 </section>
 
 <section class="bg-pattern">
-  <div class="container cols-2">
-    <div class="icon-col">{ICON_HOME}<div><h2 style="font-size:1.7rem"><strong>Residential</strong> Sod Installation</h2><p>Full lawn replacements, front-yard makeovers, backyard renovations after pools or patios, and patchy lawns that just never came back. We match the grass to your sun, soil and how you use the yard.</p><a class="btn" href="/sod-installation/">Learn about residential sod installation</a></div></div>
-    <div class="icon-col">{ICON_SOD}<div><h2 style="font-size:1.7rem"><strong>New Construction</strong> &amp; Builders</h2><p>Finish new homes and remodels with a real lawn, not seed and straw. We clear construction debris, regrade, amend thin topsoil and lay sod on your schedule.</p><a class="btn" href="/contact/">Talk with us about a new-construction lawn</a></div></div>
+  <div class="container cols-2 service-cards">
+    <div class="icon-col service-card">{ICON_HOME}<div><h2 style="font-size:1.7rem"><strong>Residential</strong> Sod Installation</h2><p>Full lawn replacements, front-yard makeovers, backyard renovations after pools or patios, and patchy lawns that just never came back. We match the grass to your sun, soil and how you use the yard.</p><a class="btn" href="/sod-installation/">Learn about residential sod installation</a></div></div>
+    <div class="icon-col service-card">{ICON_SOD}<div><h2 style="font-size:1.7rem"><strong>New Construction</strong> &amp; Builders</h2><p>Finish new homes and remodels with a real lawn, not seed and straw. We clear construction debris, regrade, amend thin topsoil and lay sod on your schedule.</p><a class="btn" href="/contact/">Talk with us about a new-construction lawn</a></div></div>
   </div>
 </section>
 
 {cta_band("Bring Your Yard <strong>Back to Life</strong>","From bare clay to a full green lawn, usually in a day or two. Get a free on-site quote from Southern Sod.")}
 
-<section class="bg-pattern">
+<section class="bg-pattern process-band">
   <div class="container">
     <div class="center narrow" style="margin:0 auto 36px"><h2>We Measure. We Prep. <strong>We Install.</strong></h2><p>A simple process, done carefully, is what makes new sod root instead of shrink, brown out or wash away.</p></div>
-    {steps_html()}
+    {steps_html(photos=HOME_STEP_PHOTOS)}
   </div>
 </section>
 
@@ -326,7 +350,7 @@ def build_home():
   </div>
 </section>
 
-<section class="bleed">{img("yard-path-lawn","Green lawn and brick path in a residential yard",sizes="100vw")}
+<section class="bleed"><img src="/assets/img/atlanta-suburb-home-800.webp" srcset="/assets/img/atlanta-suburb-home-800.webp 800w, /assets/img/atlanta-suburb-home.webp 1600w" sizes="100vw" width="1600" height="1067" alt="Brick two-story suburban home with a broad green lawn and hardwood trees" loading="lazy" decoding="async">
   <div class="bleed-card"><h2>Areas We Serve</h2><p>Sod installation across Atlanta and nearby suburbs:</p><ul>{city_lis}</ul><a class="btn btn-ghost" href="/service-areas/">View All Areas</a></div>
 </section>
 
