@@ -656,7 +656,8 @@ def build_audience_pages():
         crumbs = [("Home","/"),("Sod Installation","/sod-installation/"),(spec["crumb"], path)]
         area = [{"@type":"City","name":c["name"]+", GA"} for c in CITIES]
         schemas = [business_schema(), service_schema(spec["h1"], spec["service"], area, path), faq_schema(spec["faqs"]), crumb_schema(crumbs)]
-        body = head(spec["title"], spec["desc"], path, schemas, preload=spec["img"]) + header(path) + page_hero(spec["h1"], spec["sub"], spec["img"], spec["alt"], crumbs) + f'''
+        # Do not mark Services or its dropdown item as the current page on these two pages.
+        body = head(spec["title"], spec["desc"], path, schemas, preload=spec["img"]) + header("") + page_hero(spec["h1"], spec["sub"], spec["img"], spec["alt"], crumbs) + f'''
 <main id="main">
 <section class="bg-pattern"><div class="container content-grid">
 <div class="prose">
