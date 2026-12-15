@@ -139,13 +139,13 @@ NAV = [
     ]),
     ("Service Areas","/service-areas/",[
         ("Sandy Springs","/service-areas/sandy-springs/"),
-        ("Dunwoody",None),
+        ("Dunwoody","/service-areas/dunwoody/"),
         ("Roswell","/service-areas/roswell/"),
         ("Alpharetta","/service-areas/alpharetta/"),
         ("Johns Creek","/service-areas/johns-creek/"),
-        ("Buckhead",None),
+        ("Buckhead","/service-areas/buckhead/"),
         ("Marietta","/service-areas/marietta/"),
-        ("Milton",None),
+        ("Milton","/service-areas/milton/"),
         ("Brookhaven",None),
         ("Smyrna","/service-areas/smyrna/"),
     ]),
@@ -392,13 +392,13 @@ def build_home():
     # Homepage tile only. Cities without a page stay plain text so the tile does not 404.
     home_areas = [
         ("Sandy Springs", "/service-areas/sandy-springs/"),
-        ("Dunwoody", None),
+        ("Dunwoody", "/service-areas/dunwoody/"),
         ("Roswell", "/service-areas/roswell/"),
         ("Alpharetta", "/service-areas/alpharetta/"),
         ("Johns Creek", "/service-areas/johns-creek/"),
-        ("Buckhead", None),
+        ("Buckhead", "/service-areas/buckhead/"),
         ("Marietta", "/service-areas/marietta/"),
-        ("Milton", None),
+        ("Milton", "/service-areas/milton/"),
         ("Brookhaven", None),
         ("Smyrna", "/service-areas/smyrna/"),
     ]
