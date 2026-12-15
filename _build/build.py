@@ -59,15 +59,22 @@ def prefix_html(doc):
         if val.startswith("/") and not val.startswith("//"):
             return f"{attr}={quote}{BASE}{val}{quote}"
         return m.group(0)
-    return re.sub(
+    doc = re.sub(
         r"\b(href|src|action|poster|data-src|imagesrcset|srcset)=([\"'])([^\"']*)\2",
         repl, doc)
+    # Grass tiles set a root-absolute image in a style attribute. Those are
+    # not href/src, so prefix them separately when this is the Pages build.
+    def repl_url(m):
+        quote, val = m.group(1), m.group(2)
+        if val.startswith("//") or val.startswith(BASE + "/"):
+            return m.group(0)
+        return f"url({quote}{BASE}{val}{quote})"
+    return re.sub(r"url\((['\"])(/[^'\"]+)\1\)", repl_url, doc)
 
-LOGO_SVG = '''<svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="#56722c"/><path d="M10 34c4-1 8-1 14-1s10 0 14 1" stroke="#f5f0e7" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M14 33c0-6 1-11 3-15M20 33c0-7 1-13 4-19M27 33c0-6 2-12 6-16M33 33c0-4 1-7 3-10" stroke="#f5f0e7" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg>'''
+LOGO_SVG = '''<svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="#035017"/><path d="M10 34c4-1 8-1 14-1s10 0 14 1" stroke="#f5f0e7" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M14 33c0-6 1-11 3-15M20 33c0-7 1-13 4-19M27 33c0-6 2-12 6-16M33 33c0-4 1-7 3-10" stroke="#f5f0e7" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg>'''
 
 # Repeating outlined leaf and grass tile. Paths live in images/flora-tile.svg
 # (Cameron's drawings, traced). The page only needs the fixed layer.
-FLORA = '<div class="scroll-flora" aria-hidden="true"></div>'
 
 ICON_GRADE = '<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M4 50h56"/><path d="M8 50c6-8 14-12 24-12s18 4 24 12"/><path d="M20 30l8-16 8 16"/><path d="M28 14v24"/></svg>'
 ICON_DROP = '<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 6C24 20 16 28 16 38a16 16 0 0 0 32 0C48 28 40 20 32 6z"/><path d="M24 40a8 8 0 0 0 8 8"/></svg>'
@@ -78,6 +85,10 @@ def sentences(t): return re.split(r'(?<=[a-z]{2})\. ', t)
 def first(t): x=sentences(t)[0]; return x if x.endswith('.') else x+'.'
 
 def img(name, alt, cls="", eager=False, sizes="(max-width: 860px) 100vw, 50vw", w=1600, h=1067):
+    if name.endswith((".avif", ".png", ".jpg", ".jpeg", ".webp")):
+        return (f'<img src="{asset(f"/assets/img/{name}")}" sizes="{sizes}" width="{w}" height="{h}" alt="{e(alt)}"'
+                + (f' class="{cls}"' if cls else '')
+                + (' fetchpriority="high"' if eager else ' loading="lazy" decoding="async"') + '>')
     return (f'<img src="/assets/img/{name}-800.webp" srcset="/assets/img/{name}-800.webp 800w, /assets/img/{name}.webp 1600w" '
             f'sizes="{sizes}" width="{w}" height="{h}" alt="{e(alt)}"' + (f' class="{cls}"' if cls else '') +
             (' fetchpriority="high"' if eager else ' loading="lazy" decoding="async"') + '>')
@@ -136,7 +147,10 @@ NAV = [
 
 def head(title, desc, path, schemas, og_img="og-southern-sod.jpg", noindex=False, preload=None):
     ld = "\n".join(f'<script type="application/ld+json">{json.dumps(s, ensure_ascii=False)}</script>' for s in schemas)
-    pre = f'<link rel="preload" as="image" href="/assets/img/{preload}-800.webp" imagesrcset="/assets/img/{preload}-800.webp 800w, /assets/img/{preload}.webp 1600w" imagesizes="100vw">' if preload else ''
+    if preload and preload.endswith((".avif", ".png", ".jpg", ".jpeg")):
+        pre = f'<link rel="preload" as="image" href="/assets/img/{preload}" imagesizes="100vw">'
+    else:
+        pre = f'<link rel="preload" as="image" href="/assets/img/{preload}-800.webp" imagesrcset="/assets/img/{preload}-800.webp 800w, /assets/img/{preload}.webp 1600w" imagesizes="100vw">' if preload else ''
     return f'''<!doctype html>
 <html lang="en-US">
 <head>
@@ -162,7 +176,7 @@ def head(title, desc, path, schemas, og_img="og-southern-sod.jpg", noindex=False
 <meta name="twitter:image" content="{url('/assets/img/'+og_img)}">
 <meta name="geo.region" content="US-GA">
 <meta name="geo.placename" content="Atlanta">
-<meta name="theme-color" content="#56722c">
+<meta name="theme-color" content="#035017">
 <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -174,7 +188,6 @@ def head(title, desc, path, schemas, og_img="og-southern-sod.jpg", noindex=False
 </head>
 <body>
 <a class="skip" href="#main">Skip to main content</a>
-{FLORA}
 '''
 
 def header(active):
@@ -293,11 +306,27 @@ PROCESS = [("Measure & Plan","We visit, measure, check sun and soil, and recomme
 # https://www.pexels.com/photo/5231237/
 # https://www.pexels.com/photo/close-up-of-a-sprinkler-25283561/
 HOME_STEP_PHOTOS = [
- ("step-measure","Work boots and a tape measure stretched across bare soil while a yard is measured"),
- ("step-prep","Gardener pulling old turf and loosening soil before a new lawn goes in"),
- ("step-lay","Hands unrolling a fresh sod roll onto the ground"),
- ("step-water","A sprinkler watering a green lawn"),
+ ("step-measure.png","A tape measure stretched across a Georgia lawn toward a home"),
+ ("step-prep","A landscaper raking and leveling prepared soil before a new lawn goes in"),
+ ("step-lay","A landscaper laying a fresh roll of sod onto prepared soil"),
+ ("step-water.png","A landscaper watering a lawn with a hose"),
 ]
+
+def process_slider():
+    slides = []
+    buttons = []
+    for i, ((title, description), (photo, alt)) in enumerate(zip(PROCESS, HOME_STEP_PHOTOS)):
+        photo_file = photo if photo.endswith((".png", ".jpg", ".jpeg", ".webp")) else f"{photo}.webp"
+        slides.append(f'''<li class="process-slide" aria-label="Step {i+1} of 4">
+          <img src="{asset(f'/assets/img/{photo_file}')}" width="1200" height="800" alt="{e(alt)}" loading="lazy" decoding="async">
+          <div class="process-copy"><span class="process-eyebrow">STEP {i+1:02d} / 04</span><h3>{e(title)}</h3><p>{e(description)}</p></div>
+        </li>''')
+        buttons.append(f'<button type="button" data-step="{i}" aria-controls="process-track" aria-current="{str(i == 0).lower()}"><span>{i+1}.</span> {e(title)}</button>')
+    return f'''<div class="process-slider" role="region" aria-roledescription="carousel" aria-label="Our installation process">
+      <div class="process-nav" aria-label="Choose an installation step" hidden>{''.join(buttons)}</div>
+      <ol class="process-track" id="process-track" tabindex="0" aria-label="Installation steps; scroll horizontally to explore">{''.join(slides)}</ol>
+      <div class="process-controls" hidden><p class="process-status" aria-live="polite" aria-atomic="true">Step 1 of 4 — Measure &amp; Plan</p><div><button type="button" class="process-prev" aria-label="Previous installation step" aria-controls="process-track" disabled>←</button><button type="button" class="process-next" aria-label="Next installation step" aria-controls="process-track">→</button></div></div>
+    </div>'''
 
 def steps_html(hl="h3", steps=None, photos=None):
     data = PROCESS if steps is None else steps
@@ -327,27 +356,37 @@ NEXT_P = ("Request a quote online or call us. We schedule a free on-site visit, 
 def build_home():
     faqs = GENERAL_FAQS[:5]
     schemas = [business_schema(), faq_schema(faqs), {"@context":"https://schema.org","@type":"WebSite","name":"Southern Sod","url":url("/")}]
-    grass_cards = "".join(f'''<a class="tile" href="/sod-installation/{g["slug"]}/"><h3>{g["name"]}</h3><p>{e(first(g["lead"]))}</p></a>''' for g in GRASSES)
+    tile_copy = {
+        "bermuda-sod": "Drought-tolerant and built for high-traffic lawns, delivering a durable turf for hot Georgia summers.",
+        "zenith-zoysia-sod": "A wider blade with strong heat and cold tolerance for a dense, durable lawn.",
+        "zeon-zoysia-sod": "A soft texture and dense growth habit for a lush, premium-looking lawn.",
+        "centipede-sod": "Low-maintenance grass that needs little fertilizer and suits lighter-use lawns.",
+        "fescue-sod": "Stays green through winter and performs well in shady Atlanta yards.",
+    }
+    grass_cards = "".join(
+        f'''<a class="tile grass-tile" style="background-image:linear-gradient(rgba(0,0,0,{'.60' if g['slug'] == 'zeon-zoysia-sod' else '.58'}),rgba(0,0,0,{'.60' if g['slug'] == 'zeon-zoysia-sod' else '.58'})),url('{asset('/assets/img/' + (g.get('tile_img', g['img']) if g.get('tile_img', g['img']).endswith(('.png','.jpg','.jpeg','.webp','.avif')) else g.get('tile_img', g['img']) + '.webp'))}')" href="/sod-installation/{g["slug"]}/"><h3>{g["name"]}</h3><p>{e(tile_copy[g["slug"]])}</p></a>'''
+        for g in GRASSES
+    )
     city_lis = "".join(f'<li><a href="/service-areas/{c["slug"]}/">{c["name"]}</a></li>' for c in CITIES)
     body = head("Sod Installation Atlanta, GA | Southern Sod", "Southern Sod installs fresh sod across Atlanta and nearby suburbs: old lawn removal, grading, soil prep and Bermuda, zoysia or fescue sod. Free quotes.", "/", schemas, preload="hero-atlanta-lawn") + header("/") + f'''
 <main id="main">
-<section class="hero">{img("hero-atlanta-lawn","Aerial view of a suburban Atlanta-area home surrounded by a lush green lawn",eager=True,sizes="100vw",h=1200)}
+<section class="hero home-hero">{img("hero-atlanta-lawn","Aerial view of a suburban Atlanta-area home surrounded by a lush green lawn",eager=True,sizes="100vw",h=1200)}
   <div class="hero-content">
-    <h1>Sod Installation in Atlanta, GA</h1>
-    <p>Southern Sod is a sod installation company serving homeowners and builders in Atlanta and nearby suburbs. Old lawn out, soil prepped, fresh sod laid tight and set up to root.</p>
+    <h1>A Tailored Approach to a Beautiful Lawn</h1>
+    <p>Your lawn sets the stage for the rest of your landscape. From selecting the right grass to preparing the soil and installing fresh sod, we bring care and attention to every step.</p>
     <a class="btn" href="/contact/">Get a Free Quote</a> <a class="btn btn-ghost" href="/sod-installation/">How We Install Sod</a>
   </div>
 </section>
 
 <section class="bg-cream border-tan">
-  <div class="container split">
+  <div class="container split lawn-intro">
     <div class="split-media media-frame"><img src="{asset('/assets/img/sod-rolls-800.webp')}" srcset="{asset('/assets/img/sod-rolls-800.webp')} 800w, {asset('/assets/img/sod-rolls.webp')} 1320w" sizes="(max-width: 860px) 100vw, 50vw" width="1320" height="1278" alt="Installer unrolling fresh sod over prepared soil in Atlanta" loading="lazy" decoding="async"></div>
     <div>
       <h2>A Better Lawn, <strong>Without the Guesswork</strong></h2>
-      <p>Growing a new lawn from seed can be extremely difficult in Atlanta. Georgia\u2019s dense clay soil, heavy rain, summer heat and constant weed pressure makes it hard for seed to germinate evenly and survive long enough to spread. Even with regular watering, seeded lawns often require months of patching, reseeding and weed control before they look established.</p>
+      <div class="lawn-intro-copy"><p>Growing a new lawn from seed can be extremely difficult in Atlanta. Georgia\u2019s dense clay soil, heavy rain, summer heat and constant weed pressure makes it hard for seed to germinate evenly and survive long enough to spread. Even with regular watering, seeded lawns often require months of patching, reseeding and weed control before they look established.</p>
       <p>Sod gives homeowners a much more predictable starting point. You get mature grass and full coverage immediately, while the root system begins establishing into the soil below.</p>
       <p>The key is preparing that soil correctly. Southern Sod removes the existing lawn, corrects grading issues and meticulously prepares the ground before installation so your new sod has the drainage, soil contact and conditions it needs to thrive.</p>
-      <p>For Atlanta homeowners who want a full, healthy lawn without gambling on seed, sod is often the faster and more reliable option towards building your dream yard.</p>
+      <p>For Atlanta homeowners who want a full, healthy lawn without gambling on seed, sod is often the faster and more reliable option towards building your dream yard.</p></div>
       <a class="btn" href="/contact/">Request a Quote</a>
     </div>
   </div>
@@ -362,21 +401,20 @@ def build_home():
 
 {cta_band("Bring Your Yard <strong>Back to Life</strong>","From bare clay to a full green lawn, usually in a day or two. Get a free on-site quote from Southern Sod.")}
 
-<section class="bg-pattern process-band">
+<section class="bg-pattern process-band" id="installation-process">
   <div class="container">
     <div class="center narrow" style="margin:0 auto 36px"><h2>We Measure. We Prep. <strong>We Install.</strong></h2><p>A simple process, done carefully, is what makes new sod root instead of shrink, brown out or wash away.</p></div>
-    {steps_html(photos=HOME_STEP_PHOTOS)}
+    {process_slider()}
   </div>
 </section>
 
 <section class="bg-cream" id="grass-types">
   <div class="container">
     <div class="overlap">
-      {img("fresh-sod-texture","Close-up of thick, healthy green turf grass")}
-      <div class="overlap-card"><h2>The Right Grass for Georgia Yards</h2><p>Sun, shade, kids, dogs, HOA rules: the best sod depends on your yard. We install the grasses that do well around Atlanta and help you pick the right one.</p><a href="/sod-installation/#grass-types">Compare grass types →</a></div>
+      {img("perfect-grass-yard.png","Fresh green lawn in front of a home")}
+      <div class="overlap-card"><h2>The Perfect Grass for Your Yard</h2><p>Sun, shade, kids, dogs, HOA rules: the best sod depends on your yard. We install the grasses that do well around Atlanta and help you pick the right one.</p><a href="/sod-installation/#grass-types">Compare grass types →</a></div>
     </div>
     <div class="cols-3" style="margin-top:48px">{grass_cards}<a class="tile" href="/faq/"><h3>Not sure?</h3><p>Read our sod FAQ or ask us during your free quote.</p></a></div>
-    {also_offered()}
   </div>
 </section>
 
