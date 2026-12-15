@@ -15,7 +15,7 @@ GRASSES = [
             ("How do you install Bermuda sod the right way?","Bermuda performs best when it goes down on a firm, graded bed during the warm months, when it's actively growing. We clear the old turf and weeds, loosen and level Georgia's red clay, add amendments where your soil needs them, lay the pieces tight with staggered seams, roll for good soil contact, and water it in the same day.")],
   faqs=[("Is Bermuda sod good for shady yards in Atlanta?","Usually not. Bermuda needs full sun for most of the day. In yards with mature oaks or pines, zoysia or tall fescue is usually a better fit, and we'll tell you honestly if a spot is too shady for any sod."),
         ("When is the best time to install Bermuda sod in Georgia?","Late spring through summer, while Bermuda is actively growing, gives it the fastest rooting. It can be installed at other times of year, but it won't root as quickly while dormant.")]),
- dict(slug="zenith-zoysia-sod", name="Zenith Zoysia", full="Zenith Zoysia Sod", img="hero-zenith-zoysia.png", tile_img="zenith-zoysia.png",
+ dict(slug="zenith-zoysia-sod", name="Zenith Zoysia", full="Zenith Zoysia Sod", img="hero-zenith-zoysia.png", tile_img="zenith-zoysia-tile.webp",
   alt="Manicured green front lawn in front of a two-story suburban home",
   title="Zenith Zoysia Sod Installation in Atlanta, GA | Southern Sod",
   desc="Zoysia sod installation for Atlanta homes: a thick, carpet-like lawn that handles partial shade. Free on-site quotes from Southern Sod.",
