@@ -134,8 +134,8 @@ def person_schema():
 NAV = [
     ("Home","/",None),
     ("Services","/sod-installation/",[
-        ("Residential Sod Installation","/sod-installation/"),
-        ("New Construction and Builder Sod Installation","/sod-installation/"),
+        ("Residential Sod Installation","/sod-installation/residential/"),
+        ("New Construction and Builder Sod Installation","/sod-installation/new-construction-and-builder/"),
     ]),
     ("Service Areas","/service-areas/",[
         ("Sandy Springs","/service-areas/sandy-springs/"),
@@ -545,6 +545,135 @@ def build_service():
 </main>''' + footer()
     write("/sod-installation/", body, "0.9")
 
+def build_audience_pages():
+    """Dedicated Services pages. Copy restates the existing site; it does not add new claims."""
+    grasses = "".join(f'<li><a href="/sod-installation/{g["slug"]}/">{g["full"]}</a></li>' for g in GRASSES)
+    areas = "".join(f'<li><a href="/service-areas/{c["slug"]}/">{c["name"]}</a></li>' for c in CITIES)
+    cards = "".join(f'''<article class="card">{img(g["img"],g["alt"],sizes="(max-width:600px) 100vw, 33vw")}<div class="card-body"><h3>{g["full"]}</h3><p>{e(first(g["lead"]))}</p><a class="more" href="/sod-installation/{g["slug"]}/">{g["name"]} sod details →</a></div></article>''' for g in GRASSES)
+    pages = [
+        dict(
+            path="/sod-installation/residential/",
+            crumb="Residential Sod Installation",
+            title="Residential Sod Installation in Atlanta, GA | Southern Sod",
+            desc="Residential sod installation for Atlanta-area homeowners: old lawn removal, soil prep, and a grass matched to your sun and how you use the yard. Free quotes.",
+            h1="Residential Sod Installation",
+            sub="A finished lawn for the yard you already live with, from the old turf out to the first watering.",
+            img="front-yard-lawn",
+            alt="Green front lawn in front of a suburban home",
+            service="Residential sod installation in metro Atlanta: old lawn removal, grading, soil prep and new sod for homeowners.",
+            faqs=[
+                GENERAL_FAQS[3],
+                GENERAL_FAQS[0],
+                GENERAL_FAQS[6],
+                GENERAL_FAQS[4],
+                ("Can you replace part of my yard?", "Yes. Typical residential jobs include full lawn replacements and partial ones, such as a front-yard makeover or a backyard finished after a pool, patio or addition."),
+            ],
+            body=f'''<h2>What is residential sod installation?</h2>
+<p>Residential sod installation is a new lawn for a home you already live in. Southern Sod removes the old lawn, grades and prepares Georgia clay, lays fresh sod tight and waters it in, so you have a full lawn in a day or two instead of waiting on seed.</p>
+<p>Homeowners come to us for full lawn replacements, front-yard makeovers, backyard renovations after pools or patios, and patchy lawns that just never came back. We match the grass to your sun, soil and how you use the yard.</p>
+<ul>
+<li><strong>On-site consultation.</strong> We measure the area, look at sun and shade through the day, check drainage and talk about kids, pets and how you use the yard.</li>
+<li><strong>Old lawn and weed removal.</strong> We strip existing turf and weeds instead of laying over them.</li>
+<li><strong>Grading and soil prep.</strong> We loosen compacted red clay, add amendments where your soil needs them and grade so water drains away from your home.</li>
+<li><strong>Fresh sod, laid tight.</strong> Staggered seams, clean cuts around beds and hardscape, and rolling for soil contact. Sod goes down the day it arrives.</li>
+<li><strong>First watering and a care plan.</strong> We water it in and leave written instructions for watering, the first mow and the first feeding.</li>
+</ul>
+<p>If a spot is too shady for any sod, we'll tell you that on the visit instead of selling you grass that won't last.</p>
+
+<h2>Who is residential sod installation for?</h2>
+<p>This page is for Atlanta-area homeowners who want a finished lawn without waiting on seed. Builders and remodelers who need a lawn at closing can read about <a href="/sod-installation/new-construction-and-builder/">new construction and builder sod installation</a>.</p>
+<ul>
+<li><strong>Worn-out lawns.</strong> Patchy, weedy grass that never filled back in.</li>
+<li><strong>Front-yard makeovers.</strong> The part of the house people see from the street.</li>
+<li><strong>After a pool, patio or addition.</strong> The ground left bare or compacted when the other work is done.</li>
+</ul>
+
+<h2>How does pricing work for a home lawn?</h2>
+<p>{e(PRICING_P)}</p>
+
+<h2>How long does a residential install take?</h2>
+<p>{e(TIMELINE_P)}</p>
+{steps_html()}
+
+<h2>What happens next?</h2>
+<p>{e(NEXT_P)}</p>
+
+<h2>Which grass fits a home yard?</h2>
+<p>Most lawn decisions come down to sunlight and how the yard is used. Each grass has its own page with more detail.</p>''',
+        ),
+        dict(
+            path="/sod-installation/new-construction-and-builder/",
+            crumb="New Construction and Builder Sod Installation",
+            title="New Construction and Builder Sod Installation in Atlanta | Southern Sod",
+            desc="Sod installation for Atlanta-area home builders and remodelers: debris cleared, thin topsoil amended, and a real lawn at closing instead of seed and straw. Free quotes.",
+            h1="New Construction and Builder Sod Installation",
+            sub="A real lawn at closing, on soil that was prepared, not seed and straw over thin topsoil.",
+            img="sod-roll-install",
+            alt="Installer laying a roll of fresh sod on prepared soil",
+            service="New construction and builder sod installation in metro Atlanta: debris removal, regrading, soil prep and new sod for home builders and remodelers.",
+            faqs=[
+                GENERAL_FAQS[2],
+                GENERAL_FAQS[0],
+                GENERAL_FAQS[1],
+                ("Can you work around a closing date?", "We lay sod on your schedule. Fresh-cut sod goes down the day it arrives, after debris is cleared and the soil is prepped."),
+                ("Do you fix builder-grade soil before laying sod?", "Yes. New-construction yards often have construction debris and thin topsoil over compacted fill. We clear the debris, regrade and amend that soil before the sod goes down."),
+            ],
+            body=f'''<h2>What is new construction and builder sod installation?</h2>
+<p>This is sod installation for home builders and remodelers who need a real lawn at closing, not seed and straw on thin topsoil. Southern Sod clears construction debris, regrades, amends thin topsoil and lays fresh sod tight so the yard is finished when the house is.</p>
+<p>A builder-grade lawn sometimes goes down on compacted fill with almost no topsoil. We strip that approach: debris out, grade corrected, soil amended, then sod the day it arrives.</p>
+<ul>
+<li><strong>Scheduled with your build.</strong> We lay sod on your schedule, and we schedule delivery so the sod goes down the day it arrives.</li>
+<li><strong>Construction debris removed.</strong> Scrap, stone and packed fill come out before any grass goes down.</li>
+<li><strong>Regrade and soil prep.</strong> We loosen compacted fill, add amendments where the soil needs them and grade so water drains away from the house.</li>
+<li><strong>A finished lawn, not seed and straw.</strong> Staggered seams, clean cuts around walks and beds, and rolling for soil contact.</li>
+<li><strong>A care plan for the handoff.</strong> We water it in and leave written watering and first-mow instructions the new owner can follow.</li>
+</ul>
+
+<h2>Who is this for?</h2>
+<p>Home builders and remodelers across metro Atlanta. Homeowners replacing an existing lawn can read about <a href="/sod-installation/residential/">residential sod installation</a>.</p>
+<ul>
+<li><strong>New homes at closing.</strong> A full lawn in place, instead of seed and straw.</li>
+<li><strong>Remodels and additions.</strong> The yard torn up by the build, put back as sod once the heavy work is done.</li>
+<li><strong>Thin topsoil over fill.</strong> Ground that was graded for the house but never prepared for roots.</li>
+</ul>
+
+<h2>How does pricing work on a build?</h2>
+<p>{e(PRICING_P)}</p>
+
+<h2>How long does a new-construction install take?</h2>
+<p>{e(TIMELINE_P)}</p>
+{steps_html()}
+
+<h2>What happens next?</h2>
+<p>{e(NEXT_P)}</p>
+
+<h2>Which grass fits a new lawn?</h2>
+<p>Sun, shade and how the yard will be used still decide the grass. Each type has its own page.</p>''',
+        ),
+    ]
+    for spec in pages:
+        path = spec["path"]
+        crumbs = [("Home","/"),("Sod Installation","/sod-installation/"),(spec["crumb"], path)]
+        area = [{"@type":"City","name":c["name"]+", GA"} for c in CITIES]
+        schemas = [business_schema(), service_schema(spec["h1"], spec["service"], area, path), faq_schema(spec["faqs"]), crumb_schema(crumbs)]
+        body = head(spec["title"], spec["desc"], path, schemas, preload=spec["img"]) + header(path) + page_hero(spec["h1"], spec["sub"], spec["img"], spec["alt"], crumbs) + f'''
+<main id="main">
+<section class="bg-pattern"><div class="container content-grid">
+<div class="prose">
+{spec["body"]}
+</div>
+<aside class="sidebar">
+<div class="side-box"><h2>Request a Free Quote</h2><p>We'll measure, recommend a grass and give you a clear, itemized price.</p><a class="btn" href="/contact/">Request a Quote</a><p style="margin:12px 0 0"><a href="tel:{PHONE_TEL}">{PHONE}</a></p></div>
+<div class="side-box"><h2>Sod Types</h2><ul>{grasses}</ul></div>
+<div class="side-box"><h2>Service Areas</h2><ul>{areas}</ul></div>
+</aside>
+</div></section>
+<section class="bg-cream"><div class="container"><h2 class="center">Explore <strong>Grass Types</strong></h2><div class="cols-3" style="margin-top:28px">{cards}</div></div></section>
+{cta_band()}
+<section class="bg-pattern"><div class="container narrow" style="margin:0 auto">{faq_block(spec["faqs"], spec["crumb"] + " FAQ")}</div></section>
+</main>''' + footer()
+        write(path, body, "0.8")
+
 def build_bed(s):
     path = s["path"]
     crumbs = [("Home","/"),(s["nav"],path)]
@@ -858,6 +987,8 @@ def build_meta():
         "",
         f"- [{url('/')}] {url('/')}: Homepage for Southern Sod. Sod installation for Atlanta-area homes and new construction.",
         f"- [Sod installation services]({url('/sod-installation/')}): What sod installation is, who it is for, how pricing works, how long it takes and what happens next.",
+        f"- [Residential sod installation]({url('/sod-installation/residential/')}): Sod installation for Atlanta-area homeowners replacing or finishing an existing yard.",
+        f"- [New construction and builder sod installation]({url('/sod-installation/new-construction-and-builder/')}): Sod installation for home builders and remodelers who need a lawn at closing.",
     ]
     for g in GRASSES:
         lines.append(f"- [{g['full']} installation]({url('/sod-installation/'+g['slug']+'/')}): {first(g['lead'])}")
@@ -880,7 +1011,7 @@ def build_meta():
 
 
 if __name__ == "__main__":
-    build_home(); build_service()
+    build_home(); build_service(); build_audience_pages()
     for g in GRASSES: build_grass(g)
     for s in BED_SERVICES: build_bed(s)
     build_areas_hub()

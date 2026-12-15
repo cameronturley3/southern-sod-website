@@ -8,6 +8,8 @@ Contact: (404) 555-XXXX | hello@southernsod.example
 
 - [Sod installation in Atlanta](https://www.southernsod.example/): Homepage for Southern Sod. Sod installation for Atlanta-area homes and new construction.
 - [Sod installation services](https://www.southernsod.example/sod-installation/): What sod installation is, who it is for, how pricing works, how long it takes and what happens next.
+- [Residential sod installation](https://www.southernsod.example/sod-installation/residential/): Sod installation for Atlanta-area homeowners replacing or finishing an existing yard.
+- [New construction and builder sod installation](https://www.southernsod.example/sod-installation/new-construction-and-builder/): Sod installation for home builders and remodelers who need a lawn at closing.
 - [TifTuf Bermuda Sod installation](https://www.southernsod.example/sod-installation/bermuda-sod/): TifTuf Bermuda is drought-tolerant and built for high-traffic lawns, delivering a durable turf for hot Georgia summers.
 - [Zenith Zoysia Sod installation](https://www.southernsod.example/sod-installation/zenith-zoysia-sod/): Zenith Zoysia offers a wider blade with strong heat and cold tolerance for a dense, durable lawn.
 - [Zeon Zoysia Sod installation](https://www.southernsod.example/sod-installation/zeon-zoysia-sod/): Zeon Zoysia has a soft texture and dense growth habit for a lush, premium-looking lawn.
