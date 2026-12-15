@@ -2,7 +2,7 @@
 """All page copy for Southern Sod. Original copy. Edit here, then run build.py."""
 
 GRASSES = [
- dict(slug="bermuda-sod", name="TifTuf Bermuda", full="TifTuf Bermuda Sod", img="hero-tiftuf-bermuda.png", tile_img="tifblair-centipede.png",
+ dict(slug="bermuda-sod", name="TifTuf Bermuda", full="TifTuf Bermuda Sod", img="hero-tiftuf-bermuda.png", tile_img="tiftuf-bermuda-tile.webp",
   alt="Close-up of dense, freshly mowed Bermuda-style turf grass",
   title="TifTuf Bermuda Sod Installation in Atlanta, GA | Southern Sod",
   desc="Bermuda sod installed for sunny Atlanta lawns. Fast-rooting, drought-tough, built for kids, pets and Georgia summers. Get a free Southern Sod quote.",
@@ -28,7 +28,7 @@ GRASSES = [
             ("How do I choose a zoysia variety?","Zoysia comes in fine-bladed and wider-bladed varieties with different shade tolerance and texture. Availability changes by season and farm, so during your quote we'll walk through what's in stock from local growers and which one suits your light and how you use the yard.")],
   faqs=[("Is Zoysia sod worth the higher price?","For many homeowners, yes. Zoysia typically costs more per square foot than Bermuda, but its density, weed resistance and slower growth can mean less work over time. We'll quote both if you're on the fence."),
         ("How much shade can Zoysia handle?","Zoysia tolerates partial shade better than Bermuda, but it still needs a meaningful amount of direct sun each day. Deep, all-day shade is better suited to tall fescue.")]),
- dict(slug="zeon-zoysia-sod", name="Zeon Zoysia", full="Zeon Zoysia Sod", img="hero-zeon-zoysia.png", tile_img="zeon-zoysia.png",
+ dict(slug="zeon-zoysia-sod", name="Zeon Zoysia", full="Zeon Zoysia Sod", img="hero-zeon-zoysia.png", tile_img="zeon-zoysia-tile.webp",
   alt="Manicured green front lawn in front of a two-story suburban home",
   title="Zeon Zoysia Sod Installation in Atlanta, GA | Southern Sod",
   desc="Zoysia sod installation for Atlanta homes: a thick, carpet-like lawn that handles partial shade. Free on-site quotes from Southern Sod.",
