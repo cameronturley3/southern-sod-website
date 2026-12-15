@@ -134,9 +134,8 @@ def person_schema():
 NAV = [
     ("Home","/",None),
     ("Services","/sod-installation/",[
-        ("Sod Installation","/sod-installation/"),
-        ("Mulch Installation","/mulch-installation/"),
-        ("Pine Straw Installation","/pine-straw-installation/"),
+        ("Residential Sod Installation","/sod-installation/"),
+        ("New Construction and Builder Sod Installation","/sod-installation/"),
     ]),
     ("Grass Types","/sod-installation/#grass-types",None),
     ("Service Areas","/service-areas/",None),
@@ -288,7 +287,7 @@ def quote_form(heading_level=2, title="Request a Free Quote"):
 <div><label for="f-when">When do you want it installed?</label><select id="f-when" name="timeline"><option>As soon as possible</option><option>Within 30 days</option><option>1–3 months</option><option>Just researching</option></select></div>
 <div><label for="f-grass">Grass type</label><select id="f-grass" name="grass">{grass_opts}</select></div>
 <div><label for="f-size">Approximate area</label><select id="f-size" name="size"><option>Not sure</option><option>Under 1,000 sq ft</option><option>1,000–3,000 sq ft</option><option>3,000–6,000 sq ft</option><option>6,000+ sq ft</option></select></div>
-<div class="full"><label for="f-msg">Tell us about the project</label><textarea id="f-msg" name="message" placeholder="Sun or shade? Old lawn to remove? Slopes, timing, HOA rules, beds that need mulch or pine straw?"></textarea></div>
+<div class="full"><label for="f-msg">Tell us about the project</label><textarea id="f-msg" name="message" placeholder="Sun or shade? Old lawn to remove? Slopes, timing, HOA rules?"></textarea></div>
 <div class="full center"><button class="btn" type="submit">Send My Quote Request</button><p class="form-note" style="margin-top:10px">We only use your information to respond to your request.</p></div>
 </div>
 </form>
