@@ -358,7 +358,13 @@ NEXT_P = ("Request a quote online or call us. We schedule a free on-site visit, 
 
 # ------------------------------- HOME -------------------------------
 def build_home():
-    faqs = GENERAL_FAQS[:5]
+    # Homepage only. Other pages keep GENERAL_FAQS unchanged.
+    faqs = [
+        ("How much does sod installation cost in Atlanta?", "It depends on square footage, the grass type, how much old turf and debris needs to come out, grading needs and access. We give free, itemized on-site quotes so you know exactly what you're paying for."),
+        ("What's the best time of year to install sod in Atlanta?", "Warm-season grasses like Bermuda, Zoysia, St. Augustine and Centipede root fastest from late spring through summer. Tall fescue does best when installed in fall. Sod can be laid much of the year as long as the ground isn't frozen."),
+        ("How long does a sod installation take?", "Most residential yards are prepped and laid in 1-2 days. Larger properties, heavy grading or old-lawn removal can add time. We'll give you a timeline with your quote."),
+        ("How should I water new sod?", "Keep the sod and the soil just beneath it consistently moist for the first couple of weeks, which usually means watering daily, then taper off to deeper, less frequent watering as roots take hold. We provide a watering plan with every install. Also check your local water provider's current outdoor-watering rules."),
+    ]
     schemas = [business_schema(), faq_schema(faqs), {"@context":"https://schema.org","@type":"WebSite","name":"Southern Sod","url":url("/")}]
     tile_copy = {
         "bermuda-sod": "Drought-tolerant and built for high-traffic lawns, delivering a durable turf for hot Georgia summers.",
