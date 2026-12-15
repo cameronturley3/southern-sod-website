@@ -137,8 +137,18 @@ NAV = [
         ("Residential Sod Installation","/sod-installation/"),
         ("New Construction and Builder Sod Installation","/sod-installation/"),
     ]),
-    ("Grass Types","/sod-installation/#grass-types",None),
-    ("Service Areas","/service-areas/",None),
+    ("Service Areas","/service-areas/",[
+        ("Sandy Springs","/service-areas/sandy-springs/"),
+        ("Dunwoody",None),
+        ("Roswell","/service-areas/roswell/"),
+        ("Alpharetta","/service-areas/alpharetta/"),
+        ("Johns Creek","/service-areas/johns-creek/"),
+        ("Buckhead",None),
+        ("Marietta","/service-areas/marietta/"),
+        ("Milton",None),
+        ("Brookhaven",None),
+        ("Smyrna","/service-areas/smyrna/"),
+    ]),
     ("About","/about/",None),
     ("FAQ","/faq/",None),
     ("Contact","/contact/",None),
@@ -195,15 +205,19 @@ def header(active):
         if children:
             child_current = False
             child_lis = []
+            submenu_id = "nav-" + re.sub(r"[^a-z]+", "-", n.lower()).strip("-")
             for cn, cp in children:
+                if not cp:
+                    child_lis.append(f'<li><span class="subnav-text">{e(cn)}</span></li>')
+                    continue
                 current = cp == active
                 child_current = child_current or current
                 aria = ' aria-current="page"' if current else ''
-                child_lis.append(f'<li><a href="{cp}"{aria}>{cn}</a></li>')
-            parent = ' aria-haspopup="true" aria-expanded="false" aria-controls="nav-services"'
-            if child_current:
+                child_lis.append(f'<li><a href="{cp}"{aria}>{e(cn)}</a></li>')
+            parent = f' aria-haspopup="true" aria-expanded="false" aria-controls="{submenu_id}"'
+            if child_current or p == active:
                 parent += ' aria-current="true"'
-            parts.append(f'<li class="has-sub"><a href="{p}"{parent}>{n}</a><ul class="subnav" id="nav-services">{"".join(child_lis)}</ul></li>')
+            parts.append(f'<li class="has-sub"><a href="{p}"{parent}>{n}</a><ul class="subnav" id="{submenu_id}">{"".join(child_lis)}</ul></li>')
         else:
             aria = ' aria-current="page"' if p == active else ''
             parts.append(f'<li><a href="{p}"{aria}>{n}</a></li>')
@@ -214,7 +228,6 @@ def header(active):
     <div class="header-right">
       <div class="header-actions">
         <a class="btn" href="/contact/">Request a Free Quote</a>
-        <a class="btn btn-dark" href="/service-areas/">Areas We Serve</a>
         <a class="header-phone" href="tel:{PHONE_TEL}"><small>Call Us Today</small>{PHONE}</a>
         <button class="nav-toggle" aria-expanded="false" aria-controls="main-nav">Menu</button>
       </div>
