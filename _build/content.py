@@ -54,7 +54,7 @@ GRASSES = [
             ("How should I care for new centipede sod?","Less is more. After the establishment watering period, Centipede generally wants light feeding and infrequent, deep watering. We'll leave you a simple care sheet so you don't accidentally over-love it.")],
   faqs=[("Does Centipede need fertilizer?","Very little. Too much nitrogen or a high soil pH can cause problems. We'll recommend a soil test before any feeding."),
         ("Is Centipede good for dogs?","It's not the best choice for heavy dog traffic. Bermuda or Zoysia usually hold up better to pets.")]),
- dict(slug="fescue-sod", name="Elite Tall Fescue", full="Elite Tall Fescue Sod", img="hero-fescue.png", tile_img="tiftuf-bermuda.png",
+ dict(slug="fescue-sod", name="Elite Tall Fescue", full="Elite Tall Fescue Sod", img="hero-fescue.png", tile_img="elite-tall-fescue-tile.webp",
   alt="Green shaded lawn surrounded by trimmed hedges and garden beds",
   title="Fescue Sod Installation in Atlanta, GA | Southern Sod",
   desc="Tall fescue sod for shady Atlanta yards that stays green in winter. Best installed in fall. Free quotes from Southern Sod.",
