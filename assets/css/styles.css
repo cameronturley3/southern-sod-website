@@ -161,9 +161,11 @@ section{padding:80px 0}
 /* Full-bleed gallery panel */
 .bleed{position:relative;min-height:440px;display:flex;align-items:center;padding:60px 0;overflow:hidden}
 .bleed>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.bleed-card{position:relative;background:rgba(43,46,56,.84);color:#fff;padding:34px 38px;max-width:440px;margin-left:var(--gutter)}
+.bleed-card{position:relative;background:rgba(43,46,56,.84);color:#fff;padding:28px 32px;max-width:560px;margin-left:var(--gutter)}
 .bleed-card h2{color:#fff;font-size:1.8rem}
-.bleed-card ul{columns:2;padding-left:18px;margin:0 0 18px}
+.bleed-card p{margin:0 0 12px}
+.bleed-card ul{columns:2;column-gap:28px;padding-left:18px;margin:0;line-height:1.45}
+.bleed-card li{break-inside:avoid;margin:0 0 4px}
 .bleed-card a{color:#fff}
 
 /* Prose */
@@ -270,7 +272,7 @@ textarea{min-height:130px;resize:vertical}
   .split.reverse .split-media{order:0}
   .overlap-card{margin:-50px 18px 0}
   section{padding:52px 0}
-  .bleed-card{margin:0 18px}
+  .bleed-card{max-width:none;margin:0 16px;padding:22px 18px}
   .cta-band .btn+.btn,.hero .btn+.btn{margin-left:0;margin-top:10px}
   .mobile-bar{display:grid;grid-template-columns:1fr 1fr;position:fixed;left:0;right:0;bottom:0;z-index:60;box-shadow:0 -4px 14px rgba(0,0,0,.15)}
   .mobile-bar a{padding:14px;text-align:center;color:#fff;font-weight:700;text-decoration:none;background:var(--ink)}
@@ -282,7 +284,7 @@ textarea{min-height:130px;resize:vertical}
   .steps-visual{padding-left:22px}
   .steps-visual li{min-height:260px}
   .testimonial{padding:28px 34px}
-  .bleed-card ul{columns:1}
+  .bleed-card ul{columns:2;column-gap:16px;font-size:.95rem}
   .logo-name{font-size:1.4rem}
   .hero{min-height:56vh}
 }

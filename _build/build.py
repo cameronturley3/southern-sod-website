@@ -214,7 +214,7 @@ def header(active):
     <a class="logo" href="/"><img class="logo-mark" src="{asset('/assets/img/logo-ssg.webp')}" width="280" height="112" alt="Southern Sod Group"></a>
     <div class="header-right">
       <div class="header-actions">
-        <a class="btn" href="/contact/">Get a Free Quote</a>
+        <a class="btn" href="/contact/">Request a Free Quote</a>
         <a class="btn btn-dark" href="/service-areas/">Areas We Serve</a>
         <a class="header-phone" href="tel:{PHONE_TEL}"><small>Call Us Today</small>{PHONE}</a>
         <button class="nav-toggle" aria-expanded="false" aria-controls="main-nav">Menu</button>
@@ -253,12 +253,16 @@ def page_hero(h1, sub, imgname, alt, crumbs=None):
         lis = "".join((f'<li><a href="{p}">{e(n)}</a></li>' if i < len(crumbs)-1 else f'<li aria-current="page">{e(n)}</li>') for i,(n,p) in enumerate(crumbs))
         bc = f'<nav class="breadcrumb" aria-label="Breadcrumb"><ol>{lis}</ol></nav>'
     return f'''<section class="hero page-hero">{img(imgname, alt, eager=True, sizes="100vw")}
-  <div class="hero-content">{bc}<h1>{h1}</h1><p>{sub}</p><a class="btn" href="/contact/">Get a Free Quote</a></div>
+  <div class="hero-content">{bc}<h1>{h1}</h1><p>{sub}</p><a class="btn" href="/contact/">Request a Free Quote</a></div>
 </section>'''
 
-def cta_band(title="Ready for a <strong>New Lawn</strong>?", text="Tell us about your yard and we'll schedule a free on-site quote. No pressure, just a clear plan and price."):
+def cta_band(title="Ready for a <strong>New Lawn</strong>?", text="Tell us about your yard and we'll schedule a free on-site quote. No pressure, just a clear plan and price.", primary="Request a Free Quote", secondary=None, secondary_href=None):
+    if secondary is None:
+        secondary = f"Call {PHONE}"
+    if secondary_href is None:
+        secondary_href = f"tel:{PHONE_TEL}"
     return f'''<section class="cta-band"><div class="container"><div><h2>{title}</h2><p>{text}</p></div>
-<div><a class="btn btn-light" href="/contact/">Request a Free Quote</a> <a class="btn btn-ghost" href="tel:{PHONE_TEL}">Call {PHONE}</a></div></div></section>'''
+<div><a class="btn btn-light" href="/contact/">{primary}</a> <a class="btn btn-ghost" href="{secondary_href}">{secondary}</a></div></div></section>'''
 
 def faq_block(faqs, heading="Frequently Asked Questions", hlevel=2):
     items = "".join(f'<details><summary>{e(q)}</summary><div><p>{e(a)}</p></div></details>' for q,a in faqs)
@@ -367,14 +371,30 @@ def build_home():
         f'''<a class="tile grass-tile" style="background-image:linear-gradient(rgba(0,0,0,{'.60' if g['slug'] == 'zeon-zoysia-sod' else '.58'}),rgba(0,0,0,{'.60' if g['slug'] == 'zeon-zoysia-sod' else '.58'})),url('{asset('/assets/img/' + (g.get('tile_img', g['img']) if g.get('tile_img', g['img']).endswith(('.png','.jpg','.jpeg','.webp','.avif')) else g.get('tile_img', g['img']) + '.webp'))}')" href="/sod-installation/{g["slug"]}/"><h3>{g["name"]}</h3><p>{e(tile_copy[g["slug"]])}</p></a>'''
         for g in GRASSES
     )
-    city_lis = "".join(f'<li><a href="/service-areas/{c["slug"]}/">{c["name"]}</a></li>' for c in CITIES)
+    # Homepage tile only. Cities without a page stay plain text so the tile does not 404.
+    home_areas = [
+        ("Sandy Springs", "/service-areas/sandy-springs/"),
+        ("Dunwoody", None),
+        ("Roswell", "/service-areas/roswell/"),
+        ("Alpharetta", "/service-areas/alpharetta/"),
+        ("Johns Creek", "/service-areas/johns-creek/"),
+        ("Buckhead", None),
+        ("Marietta", "/service-areas/marietta/"),
+        ("Milton", None),
+        ("Brookhaven", None),
+        ("Smyrna", "/service-areas/smyrna/"),
+    ]
+    city_lis = "".join(
+        f'<li><a href="{href}">{e(name)}</a></li>' if href else f'<li>{e(name)}</li>'
+        for name, href in home_areas
+    )
     body = head("Sod Installation Atlanta, GA | Southern Sod", "Southern Sod installs fresh sod across Atlanta and nearby suburbs: old lawn removal, grading, soil prep and Bermuda, zoysia or fescue sod. Free quotes.", "/", schemas, preload="hero-atlanta-lawn") + header("/") + f'''
 <main id="main">
 <section class="hero home-hero">{img("hero-atlanta-lawn","Aerial view of a suburban Atlanta-area home surrounded by a lush green lawn",eager=True,sizes="100vw",h=1200)}
   <div class="hero-content">
     <h1>A Tailored Approach to a Beautiful Lawn</h1>
     <p>Your lawn sets the stage for the rest of your landscape. From selecting the right grass to preparing the soil and installing fresh sod, we bring care and attention to every step.</p>
-    <a class="btn" href="/contact/">Get a Free Quote</a> <a class="btn btn-ghost" href="/sod-installation/">How We Install Sod</a>
+    <a class="btn" href="/contact/">Request a Free Quote</a> <a class="btn btn-ghost" href="/sod-installation/">How We Install Sod</a>
   </div>
 </section>
 
@@ -399,7 +419,7 @@ def build_home():
   </div>
 </section>
 
-{cta_band("Bring Your Yard <strong>Back to Life</strong>","From bare clay to a full green lawn, usually in a day or two. Get a free on-site quote from Southern Sod.")}
+{cta_band("Bring Your Yard <strong>Back to Life</strong>","From bare clay to a full green lawn, usually in a day or two. Get a free on-site quote from Southern Sod.", primary="Get Started Today", secondary="View Our Work", secondary_href="/sod-installation/")}
 
 <section class="bg-pattern process-band" id="installation-process">
   <div class="container">
@@ -420,7 +440,7 @@ def build_home():
 
 <section class="bg-pattern">
   <div class="container center">
-    <h2>What <strong>Atlanta Homeowners</strong> Say</h2>
+    <h2>What <strong>Atlanta Homeowners</strong> Are Saying</h2>
     <div class="testimonial">
       <span class="sample-label">Sample testimonial: replace with a real review</span>
       <blockquote><p>"[Placeholder] Your first customer review will go here. Ask happy customers to leave a Google review, then add their words and first name here with permission."</p></blockquote>
@@ -430,7 +450,7 @@ def build_home():
 </section>
 
 <section class="bleed"><img src="/assets/img/atlanta-suburb-home-800.webp" srcset="/assets/img/atlanta-suburb-home-800.webp 800w, /assets/img/atlanta-suburb-home.webp 1600w" sizes="100vw" width="1600" height="1067" alt="Brick two-story suburban home with a broad green lawn and hardwood trees" loading="lazy" decoding="async">
-  <div class="bleed-card"><h2>Areas We Serve</h2><p>Sod installation across Atlanta and nearby suburbs:</p><ul>{city_lis}</ul><a class="btn btn-ghost" href="/service-areas/">View All Areas</a></div>
+  <div class="bleed-card"><h2>Areas We Serve</h2><p>Sod installation across Atlanta and nearby suburbs:</p><ul>{city_lis}</ul></div>
 </section>
 
 <section class="bg-pattern"><div class="container narrow" style="margin:0 auto">{faq_block(faqs,"Sod Installation Questions")}<p style="margin-top:18px"><a href="/faq/">See all FAQs →</a></p></div></section>
@@ -488,7 +508,7 @@ def build_service():
 <div class="table-wrap"><table class="facts compare"><thead><tr><th scope="col">Grass</th><th scope="col">Sun</th><th scope="col">Foot traffic</th><th scope="col">Season</th></tr></thead><tbody>{rows}</tbody></table></div>
 </div>
 <aside class="sidebar">
-<div class="side-box"><h2>Get a Free Quote</h2><p>We'll measure, recommend a grass and give you a clear, itemized price.</p><a class="btn" href="/contact/">Request a Quote</a><p style="margin:12px 0 0"><a href="tel:{PHONE_TEL}">{PHONE}</a></p></div>
+<div class="side-box"><h2>Request a Free Quote</h2><p>We'll measure, recommend a grass and give you a clear, itemized price.</p><a class="btn" href="/contact/">Request a Quote</a><p style="margin:12px 0 0"><a href="tel:{PHONE_TEL}">{PHONE}</a></p></div>
 <div class="side-box"><h2>Sod Types</h2><ul>{"".join(f'<li><a href="/sod-installation/{g["slug"]}/">{g["full"]}</a></li>' for g in GRASSES)}</ul></div>
 <div class="side-box"><h2>Also offered</h2><ul><li><a href="/mulch-installation/">Mulch Installation</a></li><li><a href="/pine-straw-installation/">Pine Straw Installation</a></li></ul><p style="margin:12px 0 0">Figured by the cubic yard and by the bale. Usually added to a sod quote.</p></div>
 <div class="side-box"><h2>Service Areas</h2><ul>{"".join(f'<li><a href="/service-areas/{c["slug"]}/">{c["name"]}</a></li>' for c in CITIES)}</ul></div>
@@ -537,7 +557,7 @@ def build_bed(s):
 <p>Sod stays the primary service. See how <a href="/sod-installation/">sod installation</a> works and compare {grass_links}. We serve <a href="/service-areas/">metro Atlanta</a>, including {city_links}. <a href="/contact/">Request a quote</a> to add {e(s["name"])} to a lawn project, or read about <a href="{other["path"]}">{e(other["nav"]).lower()}</a>.</p>
 </div>
 <aside class="sidebar">
-<div class="side-box"><h2>Get a Free Quote</h2><p>We'll look at the beds and the lawn, then send one itemized quote. No published price list.</p><a class="btn" href="/contact/">Request a Quote</a><p style="margin:12px 0 0"><a href="tel:{PHONE_TEL}">{PHONE}</a></p></div>
+<div class="side-box"><h2>Request a Free Quote</h2><p>We'll look at the beds and the lawn, then send one itemized quote. No published price list.</p><a class="btn" href="/contact/">Request a Quote</a><p style="margin:12px 0 0"><a href="tel:{PHONE_TEL}">{PHONE}</a></p></div>
 <div class="side-box"><h2>Sod Installation</h2><ul><li><a href="/sod-installation/">Sod installation process</a></li>{grass_side}</ul></div>
 <div class="side-box"><h2>Also offered</h2><ul><li><a href="{other["path"]}">{e(other["nav"])}</a></li></ul></div>
 <div class="side-box"><h2>Service Areas</h2><ul>{city_side}</ul></div>
@@ -734,7 +754,7 @@ def build_about():
 {faq_block(faqs,"Questions About Southern Sod")}
 </div>
 <aside class="sidebar">
-<div class="side-box"><h2>Get a Free Quote</h2><p>We'll measure, recommend a grass and send a clear price.</p><a class="btn" href="/contact/">Request a Quote</a></div>
+<div class="side-box"><h2>Request a Free Quote</h2><p>We'll measure, recommend a grass and send a clear price.</p><a class="btn" href="/contact/">Request a Quote</a></div>
 <div class="side-box"><h2>Service Areas</h2><ul>{"".join(f'<li><a href="/service-areas/{c["slug"]}/">{c["name"]}</a></li>' for c in CITIES)}</ul></div>
 </aside>
 </div></section>
@@ -785,7 +805,7 @@ def build_thanks():
     write("/thank-you/", body, index=False)
     nf = head("Page Not Found | Southern Sod","The page you're looking for couldn't be found.","/404.html",[business_schema()],noindex=True) + header("") + '''
 <main id="main"><section class="bg-cream" style="min-height:50vh"><div class="container narrow center" style="margin:0 auto">
-<h1>Page Not Found</h1><p>That page doesn't exist, but your new lawn can.</p><p><a class="btn" href="/">Home</a> <a class="btn btn-dark" href="/contact/">Get a Free Quote</a></p></div></section></main>''' + footer()
+<h1>Page Not Found</h1><p>That page doesn't exist, but your new lawn can.</p><p><a class="btn" href="/">Home</a> <a class="btn btn-dark" href="/contact/">Request a Free Quote</a></p></div></section></main>''' + footer()
     write("/404.html", nf, index=False)
 
 def build_meta():
