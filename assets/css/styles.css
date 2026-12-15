@@ -51,8 +51,9 @@ p{margin:0 0 1.1em}
 .header-phone{font-family:var(--serif);font-size:1.25rem;color:var(--ink);text-decoration:none;display:flex;flex-direction:column;align-items:flex-end;line-height:1.1;margin-left:8px}
 .header-phone small{font-family:var(--serif);font-size:.72rem;color:var(--green)}
 .main-nav ul{list-style:none;margin:0;padding:0;display:flex;gap:4px}
-.main-nav a{display:block;padding:4px 10px;font-size:.88rem;font-weight:600;color:var(--green-dark);text-decoration:none;border-radius:var(--radius)}
-.main-nav a:hover,.main-nav a[aria-current]{background:var(--green);color:#fff}
+.main-nav a,.main-nav .nav-parent{display:block;padding:4px 10px;font-size:.88rem;font-weight:600;color:var(--green-dark);text-decoration:none;border-radius:var(--radius)}
+.main-nav .nav-parent{font-family:inherit;line-height:inherit;background:transparent;border:0;cursor:pointer;text-align:inherit}
+.main-nav a:hover,.main-nav a[aria-current],.main-nav .nav-parent:hover,.main-nav .nav-parent[aria-current]{background:var(--green);color:#fff}
 .main-nav .has-sub{position:relative}
 .main-nav .subnav{display:flex;flex-direction:column;gap:0;position:absolute;top:100%;left:0;min-width:250px;background:var(--cream);border:1px solid var(--tan);padding:6px;box-shadow:0 10px 24px rgba(0,0,0,.08);z-index:5;opacity:0;visibility:hidden;pointer-events:none}
 .main-nav .has-sub:hover>.subnav,.main-nav .has-sub:focus-within>.subnav,.main-nav .has-sub.open>.subnav{opacity:1;visibility:visible;pointer-events:auto}
@@ -265,7 +266,10 @@ textarea{min-height:130px;resize:vertical}
   .main-nav{display:none;width:100%;order:3}
   .main-nav.open{display:block}
   .main-nav ul{flex-direction:column;padding:8px 0}
-  .main-nav a{padding:10px 8px;font-size:1rem;border-bottom:1px solid var(--tan);border-radius:0}
+  .main-nav a,.main-nav .nav-parent{padding:10px 8px;font-size:1rem;border-bottom:1px solid var(--tan);border-radius:0}
+  .main-nav .nav-parent{width:100%;text-align:left}
+  .main-nav .has-sub-toggle>.subnav{display:none}
+  .main-nav .has-sub-toggle.open>.subnav,.main-nav .has-sub-toggle:focus-within>.subnav{display:flex}
   .main-nav .has-sub{position:static}
   .main-nav .subnav{position:static;opacity:1;visibility:visible;pointer-events:auto;min-width:0;background:transparent;border:0;box-shadow:none;padding:0 0 0 12px}
   .main-nav .subnav a,.main-nav .subnav .subnav-text{white-space:normal;font-size:.95rem;padding:10px 8px;border-bottom:1px solid var(--tan)}

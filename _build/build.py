@@ -217,7 +217,14 @@ def header(active):
             parent = f' aria-haspopup="true" aria-expanded="false" aria-controls="{submenu_id}"'
             if child_current or p == active:
                 parent += ' aria-current="true"'
-            parts.append(f'<li class="has-sub"><a href="{p}"{parent}>{n}</a><ul class="subnav" id="{submenu_id}">{"".join(child_lis)}</ul></li>')
+            # Services only opens its menu. Service Areas stays a link to its page.
+            if n == "Services":
+                trigger = f'<button type="button" class="nav-parent"{parent}>{n}</button>'
+                sub_class = "has-sub has-sub-toggle"
+            else:
+                trigger = f'<a href="{p}"{parent}>{n}</a>'
+                sub_class = "has-sub"
+            parts.append(f'<li class="{sub_class}">{trigger}<ul class="subnav" id="{submenu_id}">{"".join(child_lis)}</ul></li>')
         else:
             aria = ' aria-current="page"' if p == active else ''
             parts.append(f'<li><a href="{p}"{aria}>{n}</a></li>')
