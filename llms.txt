@@ -27,6 +27,7 @@ Contact: (404) 555-XXXX | hello@southernsod.example
 - [Sod installation in Dunwoody](https://www.southernsod.example/service-areas/dunwoody/): Local sod installation for Dunwoody, GA, including grass advice and how hiring works.
 - [Sod installation in Buckhead](https://www.southernsod.example/service-areas/buckhead/): Local sod installation for Buckhead, GA, including grass advice and how hiring works.
 - [Sod installation in Milton](https://www.southernsod.example/service-areas/milton/): Local sod installation for Milton, GA, including grass advice and how hiring works.
+- [Sod installation in Brookhaven](https://www.southernsod.example/service-areas/brookhaven/): Local sod installation for Brookhaven, GA, including grass advice and how hiring works.
 - [About Southern Sod](https://www.southernsod.example/about/): Who we are, who we work with, and a bio for owner Cameron Turley.
 - [Sod installation FAQ](https://www.southernsod.example/faq/): Common questions about cost factors, timing, watering and grass types.
 - [Free quote](https://www.southernsod.example/contact/): Request a free on-site sod installation quote in Atlanta and nearby suburbs.

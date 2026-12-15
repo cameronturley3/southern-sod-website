@@ -213,6 +213,19 @@ CITIES = [
   grass="Bermuda and zoysia are common on Milton's sunnier, open lawns. Tall fescue is the better fit where a house sits against a wood line and the yard stays shaded for much of the day.",
   faqs=[("Do you install sod on large Milton properties?","Yes. We install on large lots and will measure the lawn area you want finished, which is often the ground around the house rather than an entire pasture."),
         ("Do you serve Crabapple and Birmingham?","Yes. Both are in our Milton work, along with Deerfield and nearby north Fulton addresses. Send the address with your quote request and we'll confirm.")]),
+ dict(slug="brookhaven", name="Brookhaven", county="DeKalb County", img="backyard-sod", alt="Small green lawn beside a brick house on a residential street",
+  title="Sod Installation Brookhaven, GA | Southern Sod",
+  desc="Sod installation in Brookhaven, GA for bungalows and smaller yards around Dresden Drive, Town Brookhaven, Ashford Park and Murphey Candler Park. Free quotes from Southern Sod.",
+  h1="Sod Installation in Brookhaven, GA",
+  intro=["Brookhaven is a DeKalb County city between Buckhead and Chamblee, incorporated in 2012 and named for the older Brookhaven neighborhood nearby. Southern Sod installs lawns from the walkable stretch of Dresden Drive and Town Brookhaven out to Ashford Park, Lenox Park and the homes around Murphey Candler Park.",
+         "Yards here are usually modest and close to the street. A lot of them sit under mature trees, so light and access matter as much as square footage."],
+  local=[("Dresden Drive and Town Brookhaven","The shops and townhomes along Dresden Drive and at Town Brookhaven sit on small lots. Front lawns are short, visible from the sidewalk, and often finished in a single visit."),
+         ("Older bungalow streets","Ashford Park, Brookhaven Fields and nearby streets are mostly older houses on compact lots with packed clay and established beds. We take out the old lawn, loosen the topsoil and grade toward the curb."),
+         ("Parks and tree cover","Murphey Candler Park, Blackburn Park and the canopy around Oglethorpe University leave many nearby yards in partial shade. We check the sun before choosing fescue or zoysia.")],
+  hoods=["Dresden Drive","Town Brookhaven","Ashford Park","Brookhaven Fields","Lenox Park","Murphey Candler Park area"],
+  grass="Zoysia stays neat on the sunnier small front yards along Peachtree and Dresden. Tall fescue is the usual choice on the shadier bungalow streets, and Bermuda only where a yard is open for most of the day.",
+  faqs=[("Do you install sod on Brookhaven's smaller lots?","Yes. Many yards near Dresden Drive, Town Brookhaven and Ashford Park are compact, and those jobs are often done in a day."),
+        ("What grass works under Brookhaven's trees?","On streets shaded for most of the day, tall fescue is usually the practical sod. Brighter front yards can take zoysia. We'll look at the light on site before recommending one.")]),
 ]
 
 GENERAL_FAQS = [

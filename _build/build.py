@@ -146,7 +146,7 @@ NAV = [
         ("Buckhead","/service-areas/buckhead/"),
         ("Marietta","/service-areas/marietta/"),
         ("Milton","/service-areas/milton/"),
-        ("Brookhaven",None),
+        ("Brookhaven","/service-areas/brookhaven/"),
         ("Smyrna","/service-areas/smyrna/"),
     ]),
     ("About","/about/",None),
@@ -399,7 +399,7 @@ def build_home():
         ("Buckhead", "/service-areas/buckhead/"),
         ("Marietta", "/service-areas/marietta/"),
         ("Milton", "/service-areas/milton/"),
-        ("Brookhaven", None),
+        ("Brookhaven", "/service-areas/brookhaven/"),
         ("Smyrna", "/service-areas/smyrna/"),
     ]
     city_lis = "".join(
