@@ -49,6 +49,10 @@ def _base_path():
     return raw.rstrip("/")
 
 BASE = _base_path()
+# GitHub Pages sets BASE_PATH. SITE is still the preview origin until launch.
+# Either condition means this is the preview build: noindex every page, and do
+# not Disallow paths in robots.txt so crawlers can read the noindex tag.
+PREVIEW = bool(BASE) or "github.io" in SITE
 
 def asset(path):
     if path not in _ASSET_HASHES:
@@ -150,7 +154,12 @@ def service_schema(name, desc, path):
     }
 
 def head(title, desc, path, schemas, noindex=False, preload=None):
-    robots = '<meta name="robots" content="noindex,follow">' if noindex else '<meta name="robots" content="index,follow">'
+    if PREVIEW:
+        robots = '<meta name="robots" content="noindex">'
+    elif noindex:
+        robots = '<meta name="robots" content="noindex,follow">'
+    else:
+        robots = '<meta name="robots" content="index,follow">'
     canon = url(path if path != "/404.html" else "/")
     blocks = "\n".join(f'<script type="application/ld+json">{json.dumps(s, ensure_ascii=False)}</script>' for s in schemas)
     pre = ""
@@ -184,7 +193,13 @@ def head(title, desc, path, schemas, noindex=False, preload=None):
 def header(current):
     def cur(path):
         return ' aria-current="page"' if current == path else ""
-    service_links = "".join(f'<a href="{s["path"]}">{e(s["nav"])}</a>' for s in SERVICES)
+    # Mulch and pine straw stay on their pages and elsewhere on the site.
+    # They are left out of the top banner Services menu.
+    service_links = "".join(
+        f'<a href="{s["path"]}">{e(s["nav"])}</a>'
+        for s in SERVICES
+        if s["slug"] not in ("mulch-installation", "pine-straw-installation")
+    )
     city_links = "".join(f'<a href="/service-areas/{c["slug"]}/">{e(c["name"])}</a>' for c in CITIES)
     return f'''<header class="site-header"><div class="wrap header-row">
 <a class="brand" href="/"><img src="/assets/img/mark.svg" width="42" height="42" alt=""><span><strong>Southern Sod Group</strong><span>Sod, Pavers &amp; Hardscapes</span></span></a>
@@ -494,14 +509,20 @@ def build_city(c):
 def build_kept(c):
     path = f'/service-areas/{c["slug"]}/'
     hoods = "".join(f"<li>{e(h)}</li>" for h in c["hoods"])
+    local = "".join(f"<h3>{e(h)}</h3><p>{e(p)}</p>" for h, p in c["local"])
+    intros = "".join(f"<p>{e(p)}</p>" for p in c["intro"])
     body = f'''<section class="band"><div class="wrap prose">
-<p class="note">{e(c["note"])}</p>
-<p>{e(c["intro"])}</p>
-<p>Southern Sod Group installs sod and can quote paver patios, walkways, retaining walls, and grading. Launch city pages: <a href="/service-areas/">service areas</a>.</p>
-<h2>Places named on this page</h2><ul class="chips">{hoods}</ul>
+{intros}
+<h2>What matters on these yards</h2>
+{local}
+<p>{e(c["grass"])}</p>
+<h2>Neighborhoods</h2>
+<ul class="chips">{hoods}</ul>
+<p>Southern Sod Group also installs <a href="/paver-patios/">paver patios</a>, <a href="/paver-walkways/">walkways</a>, <a href="/retaining-walls/">retaining walls</a>, and handles <a href="/landscape-grading/">yard grading</a>. See all <a href="/service-areas/">service areas</a>.</p>
 <p><a href="/sod-installation/">Sod installation</a> · <a href="/contact/">Request a quote</a></p>
+{quote_form(short=True)}
 </div></section>'''
-    page(c["title"], c["desc"], path, c["h1"], "Existing page kept on the preview.",
+    page(c["title"], c["desc"], path, c["h1"], c["lead"],
          body, [("Home", "/"), ("Service areas", "/service-areas/"), (c["name"], path)],
          [business_schema()], img="lawn-house", alt="Suburban home with a front lawn", priority="0.4")
 
@@ -510,20 +531,28 @@ def build_areas():
         f'<article class="card"><div><h3><a href="/service-areas/{c["slug"]}/">Hardscaping in {e(c["name"])}, GA</a></h3><p>ZIPs {e(c["zips"])}. {e(", ".join(c["hoods"][:3]))}.</p></div></article>'
         for c in CITIES
     )
-    kept = "".join(f'<li><a href="/service-areas/{c["slug"]}/">{e(c["name"])}</a> — existing page, decision needed</li>' for c in KEPT_CITIES if c["slug"] in ("atlanta", "marietta", "decatur", "smyrna"))
+    nearby = "".join(
+        f'<li><a href="/service-areas/{c["slug"]}/">Sod installation in {e(c["name"])}, GA</a></li>'
+        for c in KEPT_CITIES if c["slug"] in ("atlanta", "marietta", "decatur", "smyrna")
+    )
     body = f'''<section class="band"><div class="wrap">
-<p class="prose">Southern Sod Group is a service-area business. The location reference is North Atlanta / Sandy Springs–Dunwoody. No street address is published.</p>
+<p class="prose">Southern Sod Group serves homeowners across North Atlanta, from Sandy Springs and Dunwoody to Roswell, East Cobb, Alpharetta, and Johns Creek.</p>
 <div class="cards">{cards}</div>
-<h2>Also listed</h2>
-<p>Milton, Brookhaven, Peachtree Corners, and Buckhead are served as nearby communities. Milton, Brookhaven, and Buckhead still have existing pages from the earlier site. Peachtree Corners does not have its own page.</p>
-<ul><li><a href="/service-areas/milton/">Milton</a></li><li><a href="/service-areas/brookhaven/">Brookhaven</a></li><li>Peachtree Corners</li><li><a href="/service-areas/buckhead/">Buckhead</a></li></ul>
-<h2>Existing pages outside the launch list</h2>
-<ul>{kept}</ul>
+<h2>Nearby communities</h2>
+<p>We also work in Milton, Brookhaven, Peachtree Corners, and Buckhead.</p>
+<ul>
+<li><a href="/service-areas/milton/">Sod and hardscaping in Milton, GA</a></li>
+<li><a href="/service-areas/brookhaven/">Sod and hardscaping in Brookhaven, GA</a></li>
+<li>Peachtree Corners</li>
+<li><a href="/service-areas/buckhead/">Sod and hardscaping in Buckhead, Atlanta</a></li>
+</ul>
+<h2>More cities we serve</h2>
+<ul>{nearby}</ul>
 </div></section>'''
     page("Service Areas | Southern Sod Group",
          "Southern Sod Group serves Sandy Springs, Dunwoody, Roswell, East Cobb, Alpharetta, Johns Creek and nearby North Atlanta communities.",
          "/service-areas/", "Service Areas Across North Atlanta",
-         "Six launch cities, with nearby communities listed below.",
+         "Sod, pavers, and hardscapes for homes in Sandy Springs, Dunwoody, Roswell, East Cobb, Alpharetta, Johns Creek, and nearby communities.",
          body, [("Home", "/"), ("Service areas", "/service-areas/")], [business_schema()], priority="0.8")
 
 def build_simple():
@@ -612,29 +641,65 @@ def build_extras():
         ("/sod-installation/residential/", "Residential Sod Installation",
          "Residential Sod Installation | Southern Sod Group",
          "Residential sod installation for North Atlanta homes, including old-lawn removal, grading, soil prep, and new sod.",
-         "Existing page kept from the earlier site. Residential lawns are the work described on the sod installation page.",
+         "A new lawn for a home you already live in, from old-turf removal through the first watering.",
+         """<h2>What residential sod installation includes</h2>
+<p>Southern Sod Group removes the old lawn, grades and prepares the soil, lays fresh sod tight, and waters it in. Homeowners call for full lawn replacements, front-yard makeovers, yards left bare after a pool or patio, and patchy grass that never filled back in.</p>
+<ul>
+<li>We measure the area, check sun and shade, and look at drainage.</li>
+<li>Existing turf and weeds come out. Sod is not laid over them.</li>
+<li>Compacted soil is loosened, and the grade is set so water drains away from the house.</li>
+<li>Sod goes down with staggered seams and clean cuts around beds and hardscape.</li>
+<li>We water it in and leave written instructions for watering and the first mow.</li>
+</ul>
+<p>If a spot is too shady for sod, we will say so on the visit. Builders and remodelers can read about <a href="/sod-installation/new-construction-and-builder/">new construction and builder sod installation</a>.</p>""",
          "sod-install", "Fresh sod being installed on prepared soil"),
         ("/sod-installation/new-construction-and-builder/", "New Construction and Builder Sod Installation",
          "Builder Sod Installation | Southern Sod Group",
          "Sod installation for new construction and builder yards after debris is cleared, the grade is corrected, and soil is prepared.",
-         "Existing page kept from the earlier site. Builder and remodel yards still need debris cleared, grade corrected, and soil prepared before sod.",
+         "A finished lawn at closing, on soil that was prepared for roots.",
+         """<h2>What builder sod installation includes</h2>
+<p>This is sod for home builders and remodelers who need a real lawn at closing. Southern Sod Group clears construction debris, regrades, amends thin topsoil, and lays fresh sod so the yard is finished when the house is.</p>
+<ul>
+<li>Scrap, stone, and packed fill come out before any grass goes down.</li>
+<li>Compacted fill is loosened, and the grade is set so water drains away from the house.</li>
+<li>Sod is laid with staggered seams and clean cuts around walks and beds.</li>
+<li>The new owner gets written watering and first-mow instructions.</li>
+</ul>
+<p>Homeowners replacing an existing lawn can read about <a href="/sod-installation/residential/">residential sod installation</a>.</p>""",
          "soil-prep", "Graded soil ready for sod"),
         ("/sod-installation/st-augustine-sod/", "St. Augustine Sod Installation",
          "St. Augustine Sod | Southern Sod Group",
          "St. Augustine sod notes for North Atlanta yards. Confirm sun, shade, and cold tolerance before choosing this grass.",
-         "Existing page kept from the earlier site. St. Augustine wants sun to partial shade and is less cold-hardy than Bermuda. It is not the default North Atlanta lawn.",
+         "A broad-bladed warm-season grass with better shade tolerance than Bermuda, and less cold tolerance.",
+         """<h2>Where St. Augustine fits</h2>
+<p>St. Augustine has broad, blue-green blades and handles shade better than Bermuda. It is more common south of Atlanta. Hard freezes in the Atlanta area can injure or thin it, so we install it selectively, on protected sites where cold injury is less of a risk.</p>
+<ul>
+<li>Sun: full sun to moderate shade.</li>
+<li>Foot traffic: fair. It does not hold up to heavy play as well as Bermuda.</li>
+<li>Cold tolerance: lower than Bermuda or zoysia.</li>
+<li>Mowing: higher than most warm-season lawns, often about 2.5 to 4 inches.</li>
+</ul>
+<p>If the yard gets hard freezes, zoysia or tall fescue is often the safer choice. We will look at exposure, drainage, and winter cold before recommending St. Augustine.</p>""",
          "sod-texture", "Close texture of green sod"),
         ("/sod-installation/zoysia-sod/", "Zoysia Sod Installation",
          "Zoysia Sod Installation | Southern Sod Group",
          "Zoysia sod for North Atlanta yards with sun and partial shade. Zenith and Zeon variety notes are on their own pages.",
-         "Existing page kept from the earlier site. Variety notes are on the Zenith zoysia and Zeon zoysia pages.",
+         "A dense, carpet-like lawn that handles heat and more shade than Bermuda.",
+         """<h2>Where zoysia fits</h2>
+<p>Zoysia handles heat, tolerates more shade than Bermuda, and crowds out many weeds once it fills in. It is a common choice for front yards. It grows slowly, so worn spots and dog damage take longer to fill than they do in Bermuda.</p>
+<ul>
+<li>Sun: full sun to partial shade. Deep, all-day shade is a fescue question.</li>
+<li>Season: warm-season. It goes tan in winter.</li>
+<li>Care: moderate. Slow growth means less frequent mowing. Too much fertilizer can build thatch.</li>
+</ul>
+<p>Blade width and shade tolerance differ by variety. See <a href="/sod-installation/zenith-zoysia-sod/">Zenith zoysia</a> and <a href="/sod-installation/zeon-zoysia-sod/">Zeon zoysia</a>. Availability changes by farm and season, so the quote confirms what is in stock.</p>""",
          "lawn-house", "Suburban home with a front lawn"),
     ]
-    for path, h1, title, desc, text, img, alt in extras:
-        body = f'''<section class="band"><div class="wrap prose"><p class="note">Existing URL kept on the preview. It is not part of the launch page list.</p><p>{e(text)}</p>
+    for path, h1, title, desc, lead, text, img, alt in extras:
+        body = f'''<section class="band"><div class="wrap prose">{text}
 <p><a href="/sod-installation/">Sod installation</a> · <a href="/sod-installation/zenith-zoysia-sod/">Zenith zoysia</a> · <a href="/sod-installation/zeon-zoysia-sod/">Zeon zoysia</a> · <a href="/contact/">Request a quote</a></p>
 {quote_form(short=True)}</div></section>'''
-        page(title, desc, path, h1, text, body,
+        page(title, desc, path, h1, lead, body,
              [("Home", "/"), ("Sod Installation", "/sod-installation/"), (h1, path)],
              [business_schema(), service_schema(h1, desc, path)],
              img=img, alt=alt, priority="0.4")
@@ -653,7 +718,15 @@ def build_meta():
     sitemap = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "\n".join(urls) + "\n</urlset>\n"
     with open(os.path.join(ROOT, "sitemap.xml"), "w", encoding="utf-8") as fh:
         fh.write(sitemap)
-    robots = f'''User-agent: *
+    if PREVIEW:
+        # Crawlers must be able to fetch preview pages and read the noindex tag.
+        robots = f'''User-agent: *
+Allow: /
+
+Sitemap: {SITE}/sitemap.xml
+'''
+    else:
+        robots = f'''User-agent: *
 Allow: /
 Disallow: /thank-you/
 

@@ -33,7 +33,7 @@ At launch:
 4. Confirm every indexable page is `index,follow`. `/thank-you/` and `404.html` stay `noindex`.
 5. Submit the sitemap in Google Search Console and Bing Webmaster Tools.
 
-The GitHub Pages preview is currently indexable, because stray preview-wide `noindex` was removed. After the real domain is live, either take the preview down or add `noindex` back on the Pages build so the preview does not compete with the live site.
+The GitHub Pages build sets `BASE_PATH`, and `SITE` is still the preview origin. Either one makes every preview page `noindex`. Preview `robots.txt` allows crawling so bots can read that tag. It does not `Disallow` pages. A production build, with `SITE` set to the real domain and no `BASE_PATH`, stays `index,follow` except `/thank-you/` and `404.html`.
 
 GitHub project Pages serves `robots.txt` under `/southern-sod-website/robots.txt`. Crawlers look for robots.txt at the host root, so the preview robots file is not authoritative until the site is on its own domain.
 
@@ -63,9 +63,9 @@ Do not add a street address. This is a service-area business. Location reference
 
 No prices, years in business, ratings, or project counts are published. There is no pricing or financing page.
 
-## Pages kept for a decision
+## Additional pages
 
-These URLs were already on the site and were not deleted. They are not in the primary navigation.
+These URLs stay on the site. They are not in the primary navigation.
 
 - `/service-areas/atlanta/`
 - `/service-areas/decatur/`
