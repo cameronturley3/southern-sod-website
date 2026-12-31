@@ -4,27 +4,26 @@ Disallow: /thank-you/
 
 User-agent: Googlebot
 Allow: /
-Disallow: /thank-you/
 
 User-agent: Bingbot
 Allow: /
-Disallow: /thank-you/
+
+User-agent: GPTBot
+Allow: /
 
 User-agent: OAI-SearchBot
 Allow: /
-Disallow: /thank-you/
 
 User-agent: ChatGPT-User
 Allow: /
-Disallow: /thank-you/
 
 User-agent: PerplexityBot
 Allow: /
-Disallow: /thank-you/
+
+User-agent: ClaudeBot
+Allow: /
 
 User-agent: Google-Extended
 Allow: /
-Disallow: /thank-you/
 
-Sitemap: https://www.southernsod.example/sitemap.xml
-
+Sitemap: https://cameronturley3.github.io/southern-sod-website/sitemap.xml
